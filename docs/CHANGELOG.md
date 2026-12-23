@@ -1,3 +1,14 @@
+## 1.94.0 — 2026-12-23
+
+### Adicionado
+- Dragão de Pedra no lobby, desenhado do zero (`js/lobby/dragao-pedra.js`): carapaça de placas, cristais de âmbar, núcleo que percorre o corpo e a animação "O Despertar da Montanha". Tem símbolo no carrossel, fundo, botão e transição próprios.
+- Marca `emConstrucao` em `DRAGOES`: o dragão aparece no lobby, mas o botão de batalha fica desligado e ele não entra nas conquistas.
+
+### Pendente
+- Batalha do Dragão de Pedra (rota, poderes, cenário e regra para liberar).
+
+---
+
 ## 1.93.5 — 2026-12-23
 
 ### Corrigido

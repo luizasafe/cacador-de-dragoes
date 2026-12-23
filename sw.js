@@ -2,7 +2,7 @@
  * A cada deploy, mude VERSAO_SW (use a mesma VERSAO de js/config/versao.js).
  * O navegador só procura atualização quando os bytes deste arquivo mudam.
  * Este arquivo NÃO acessa nem apaga localStorage: os saves ficam intactos. */
-const VERSAO_SW = "1.93.5";
+const VERSAO_SW = "1.94.0";
 // Prefixo próprio: o jogo antigo (cacador-de-dragao-publico) fica no mesmo domínio e apaga caches que começam com "cacador-"
 const PREFIXO = "dragoes-";
 const CACHE = PREFIXO + VERSAO_SW;
@@ -19,7 +19,7 @@ const ARQUIVOS = [
   "js/partida/tiro-e-dano.js", "js/partida/supremas-e-escolhas.js", "js/partida/efeitos-das-armas.js", "js/partida/armas-novas.js",
   "js/desenho/armas-novas.js", "js/partida/atualizar.js", "js/desenho/cenarios.js", "js/desenho/atmosfera.js",
   "js/desenho/batalha.js", "js/desenho/interface-da-partida.js", "js/desenho/herois.js", "js/lobby/resposta-ao-toque.js",
-  "js/lobby/navegacao.js", "js/lobby/dragao-movimento.js", "js/lobby/dragao-desenho.js", "js/lobby/clima.js",
+  "js/lobby/navegacao.js", "js/lobby/dragao-movimento.js", "js/lobby/dragao-desenho.js", "js/lobby/clima.js", "js/lobby/dragao-pedra.js",
   "js/lobby/janela-novidades.js", "js/lobby/janela-dificuldade.js", "js/lobby/botao-batalhar.js", "js/lobby/carrossel-de-dragoes.js",
   "js/lobby/tela-inicial.js", "js/lobby/tela-herois.js", "js/lobby/cartas.js", "js/desenho/pausa-e-fim.js",
   "js/lobby/tela-perfil.js", "js/lobby/tela-arsenal.js", "js/audio/som.js", "js/desenho/cabeca-do-dragao.js",

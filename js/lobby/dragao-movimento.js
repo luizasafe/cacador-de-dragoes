@@ -192,12 +192,14 @@ function rugidoBranco(D, h, dt) {
 function moverDragaoLobby(dt) {                     // o dragão escolhe um destino ao acaso, anda até ele (curvando aos poucos) e então escolhe outro
   const id = DRAGOES[dragaoSel].id;
   const dorme = !dragaoLiberado(dragaoSel);          // adormecido: o dragão ainda está trancado
-  if (!dragLobby || dragLobby.id !== id || (dragLobby.adormecido && !dorme)) { if (id === "jade") iniciarVooJade(); else if (id === "branco") iniciarBranco(); else iniciarDragaoLobby(); }   // trocou de dragão (ou ele acabou de acordar): recomeça a animação dele
+  if (!dragLobby || dragLobby.id !== id || (dragLobby.adormecido && !dorme)) { if (id === "jade") iniciarVooJade(); else if (id === "branco") iniciarBranco(); else if (id === "pedra") iniciarPedra(); else iniciarDragaoLobby(); }   // trocou de dragão (ou ele acabou de acordar): recomeça a animação dele
   const D = dragLobby, { centro, rx, ry, vel, giroMax } = LOBBY_ANDA, c = D.corpo, n = c.length - 1, h = c[n];
   D.adormecido = dorme;
   if (D.adormecido) { dormirDragao(D); return; }
   if (id === "jade") {                              // voo em 8: a cabeça segue a curva
     cacarJade(D, h, dt);
+  } else if (id === "pedra") {                      // ronda lenta e o Despertar da Montanha (js/lobby/dragao-pedra.js)
+    moverPedra(D, h, dt);
   } else if (id === "branco" ? (rugidoBranco(D, h, dt), true) : !cacarFogo(D, h, dt)) {
   if (!D.alvo || Math.hypot(D.alvo.x - h.x, D.alvo.y - h.y) < 30) D.alvo = novoAlvoLobby(h);   // chegou perto: sorteia outro destino
   D.giro += -1.1 * D.giro * dt + (Math.random() - 0.5) * 2.2 * Math.sqrt(dt);                  // balanço aleatório pequeno, só para o andar não ficar certinho demais

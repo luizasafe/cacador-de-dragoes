@@ -11,6 +11,7 @@ function caixaRedonda(x, y, w, h, raio) {          // caminho de retângulo com 
 }
 function desenharDragaoLobby() {                   // o dragão escolhido, passeando no meio da tela, 
   moverDragaoLobby(dtQuadro);
+  if (dragLobby.id === "pedra") { desenharDragaoPedra(); return; }   // tem desenho próprio, em js/lobby/dragao-pedra.js
   const K = DRAGOES[dragaoSel].cores, T = tempo, D = dragLobby, B = D.corpo, n = B.length - 1, centro = LOBBY_ANDA.centro, C = 5;
   if (D.adormecido) {                               // adormecido, boiando na água: poça escura e marolas que se abrem e somem, sempre se mexendo
     const wx = centro[0], wy = centro[1] + 26;

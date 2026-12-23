@@ -15,8 +15,8 @@ const vit = (d, f) => ((perfilJogador.modos[d + "|" + f] || {}).vitorias || 0) >
 const Q = (id, g, nome, desc, ok, p, m) => ({ id, g, nome, desc, ok: m ? () => p() >= m : ok, p, m });
 const CONQUISTAS = [
   Q("p_primeira", "Progresso", "Primeira Pincelada", "Vença uma partida.", () => perfilJogador.vitorias >= 1),
-  ...DRAGOES.flatMap(d => DIFICULDADES.map(f => Q("p_" + d.id + "_" + f.id, "Progresso", d.nome + " · " + f.nome, "Vença o " + d.nome + " na dificuldade " + f.nome + ".", () => vit(d.id, f.id)))),
-  Q("p_mestre", "Progresso", "Mestre dos Dragões", "Vença todos os dragões no Nanquim.", () => DRAGOES.every(d => vit(d.id, "dificil"))),
+  ...DRAGOES.filter(d => !d.emConstrucao).flatMap(d => DIFICULDADES.map(f => Q("p_" + d.id + "_" + f.id, "Progresso", d.nome + " · " + f.nome, "Vença o " + d.nome + " na dificuldade " + f.nome + ".", () => vit(d.id, f.id)))),
+  Q("p_mestre", "Progresso", "Mestre dos Dragões", "Vença todos os dragões no Nanquim.", () => DRAGOES.every(d => d.emConstrucao || vit(d.id, "dificil"))),
   Q("p_n10", "Progresso", "Aprendiz", "Chegue ao nível 10 da conta.", 0, () => perfilJogador.nivel, 10),
   Q("p_n25", "Progresso", "Artista", "Chegue ao nível 25 da conta.", 0, () => perfilJogador.nivel, 25),
   Q("p_n50", "Progresso", "Grão-Mestre", "Chegue ao nível 50 da conta.", 0, () => perfilJogador.nivel, 50),

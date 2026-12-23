@@ -82,7 +82,7 @@ function aoTocar(e) {                             // o que cada toque faz (menus
     // Abas inferiores. O botão grande BATALHAR é a única chamada para iniciar.
     if (p.y >= 578) { irPara(abaTocada(p)); return; }
     if (dentroDe(p, BOTAO_DIFIC)) { dificAberta = true; som("carta"); iniciarAnimDific(); return; }
-    if (p.y >= 485 && p.y < 560 && p.x >= 56 && p.x <= 304) { if (!dragaoLiberado(dragaoSel)) { som("carta"); return; } iniciarAudio(); reiniciar(); registrarPartida(); tela = "jogo"; return; }
+    if (p.y >= 485 && p.y < 560 && p.x >= 56 && p.x <= 304) { if (!dragaoLiberado(dragaoSel) || !batalhaPronta()) { som("carta"); return; } iniciarAudio(); reiniciar(); registrarPartida(); tela = "jogo"; return; }
     return;
   }
   if (ajuda) {                                    // tela de ajuda: navegar entre as páginas ou fechar

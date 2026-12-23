@@ -68,7 +68,8 @@ function prepararClima(id) {                        // partículas sorteadas uma
   if (id === "fogo") for (let j = 0; j < 30; j++) ps.push({ x: 20 + Math.random() * 320, y: 340 + Math.random() * 250, v: 110 + Math.random() * 230, r: 1.2 + Math.random() * 2.4, f: Math.random() * 6.28 });
   else if (id === "branco") for (let j = 0; j < 26; j++) ps.push({ x: 20 + Math.random() * 320, y: 40 + Math.random() * 330, v: 14 + Math.random() * 34, r: 1.2 + Math.random() * 2, f: Math.random() * 6.28 });
   else if (id === "jade") for (let j = 0; j < 16; j++) ps.push({ x: 20 + Math.random() * 320, y: 150 + Math.random() * 380, v: 18 + Math.random() * 40, r: 1.5 + Math.random() * 2, f: Math.random() * 6.28 });
-  const k = cv.width / W, sw = 260, sh = 130, spr = [], cor = id === "fogo" ? ["255,228,205", "196,112,72"] : id === "branco" ? ["255,240,205", "150,110,210"] : ["226,255,243", "104,188,162"];   // nuvem clara + sombra, tingidas pelo dragão que chega
+  else if (id === "pedra") for (let j = 0; j < 24; j++) ps.push({ x: 20 + Math.random() * 320, y: 90 + Math.random() * 300, v: 30 + Math.random() * 60, r: 0.9 + Math.random() * 1.8, f: Math.random() * 6.28 });
+  const k = cv.width / W, sw = 260, sh = 130, spr = [], cor = id === "fogo" ? ["255,228,205", "196,112,72"] : id === "branco" ? ["255,240,205", "150,110,210"] : id === "pedra" ? ["214,206,192", "104,98,94"] : ["226,255,243", "104,188,162"];   // nuvem clara + sombra, tingidas pelo dragão que chega
   for (let n = 0; n < 3; n++) {                     // 3 formatos de nuvem, feitos com bolhas macias; desenhados uma vez e reaproveitados em todos os quadros
     const c = document.createElement("canvas"); c.width = Math.round(sw * k); c.height = Math.round(sh * k); const x = c.getContext("2d"); x.scale(k, k);
     [[cor[1], 8], [cor[0], 0]].forEach(([rgb, baixo]) => { for (let j = 0; j < 7; j++) { const t = j / 6, cx = sw * (0.16 + 0.68 * t), cy = sh * (0.58 - 0.22 * Math.sin(Math.PI * t) * (0.7 + 0.3 * Math.random())) + baixo, r = sh * (0.22 + 0.2 * Math.random()), g = x.createRadialGradient(cx, cy, 1, cx, cy, r); g.addColorStop(0, `rgba(${rgb},.9)`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2); } });
@@ -198,6 +199,9 @@ function climaTroca(m, u) {                         // clima do dragão que cheg
     const g = ctx.createRadialGradient(CX, 250, 10, CX, 250, 300); g.addColorStop(0, `rgba(255,232,185,${0.34 * pico})`); g.addColorStop(1, "rgba(150,110,230,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 578);
     ctx.globalCompositeOperation = "lighter";
     cl.ps.forEach(p => { ctx.fillStyle = `rgba(255,236,190,${0.85 * pico})`; ctx.beginPath(); ctx.arc(p.x + Math.sin(p.f + tt * 2) * 12 + dir * p.v * tt * 0.6, (p.y + p.v * tt * 3.2) % 578, p.r, 0, 7); ctx.fill(); });
+  } else if (cl.id === "pedra") {                  // brilho âmbar e lascas de pedra caindo
+    ctx.globalCompositeOperation = "lighter"; brilhoRedondo(CX, 270, 280, "255,165,70", 0.3 * pico); ctx.globalCompositeOperation = "source-over";
+    cl.ps.forEach(p => { ctx.fillStyle = `rgba(200,192,178,${0.8 * pico})`; ctx.fillRect(p.x + dir * p.v * tt * 0.5, p.y + p.v * tt * 2, p.r * 1.7, p.r * 1.2); });
   } else if (cl.id === "jade") {
     for (let b = 0; b < 3; b++) {                   // três bancos de névoa atravessam a tela no sentido da troca
       const cx = dir > 0 ? -120 + (W + 240) * e + b * 40 - 40 : W + 120 - (W + 240) * e - b * 40 + 40, cy = 230 + b * 110, g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 190);

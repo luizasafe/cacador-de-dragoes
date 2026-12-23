@@ -91,6 +91,7 @@ function desenharClimaBranco() {                   // lobby do Dragão Celestial
 }
 function desenharClimaLobby() {
   if (DRAGOES[dragaoSel].id === "branco") { desenharClimaBranco(); return; }
+  if (DRAGOES[dragaoSel].id === "pedra") { desenharClimaPedra(); return; }
   const T = tempo, fogo = DRAGOES[dragaoSel].id === "fogo", CHAO = 578;   // CHAO = topo das abas
   const g = ctx.createLinearGradient(0, 0, 0, CHAO);
   (fogo ? ["#120c0b", "#1d100c", "#45170b"] : ["#0a1110", "#0c1c17", "#10382a"]).forEach((c, i) => g.addColorStop(i / 2, c));
