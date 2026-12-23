@@ -20,7 +20,7 @@ function pontoRetanguloRedondo(u, x0, y0, x1, y1, r) {   // ponto que anda (u de
   const a = Math.PI + d / r; return [x0 + r + Math.cos(a) * r, y0 + r + Math.sin(a) * r];
 }
 function desenharBotaoBatalha(trancado) {          // botão BATALHAR: um design próprio para cada dragão (TEMA_BATALHA_ATIVO = false volta ao botão de antes)
-  const X = 72, Y = 485, L = 215, A = 72, T = tempo, id = DRAGOES[dragaoSel].id, tema = TEMA_BATALHA_ATIVO && (id === "fogo" || id === "jade" || id === "branco") ? id : "padrao";
+  const X = 72, Y = 485, L = 215, A = 72, T = tempo, id = DRAGOES[dragaoSel].id, tema = TEMA_BATALHA_ATIVO && (id === "fogo" || id === "jade" || id === "branco" || id === "pedra") ? id : "padrao";
   const pulso = 0.5 + 0.5 * Math.sin(T * 3), esc = ctx.getTransform().a, dim = trancado ? 0.45 : 1;
   if (tema === "padrao") {                          // botão original
     ctx.save(); ctx.shadowColor = `rgba(255,170,50,${0.55 + 0.45 * pulso})`; ctx.shadowBlur = (10 + 22 * pulso) * esc;
@@ -30,7 +30,16 @@ function desenharBotaoBatalha(trancado) {          // botão BATALHAR: um design
     textoCentral("BATALHAR", 179.5, 530, "bold 25px system-ui, sans-serif", trancado ? "#8c7f6e" : "#fff0d2"); return;
   }
   ctx.save();
-  if (tema === "fogo") {
+  if (tema === "pedra") {
+    // ===== PEDRA: LAJE — bloco lascado com veios de âmbar. Enquanto a batalha dele não existe, fica apagada e avisa =====
+    const pronto = batalhaPronta() && !trancado, laje = [[X + 6, Y + 8], [X + 40, Y + 2], [X + L - 52, Y + 4], [X + L - 8, Y], [X + L, Y + 30], [X + L - 6, Y + A - 6], [X + L - 60, Y + A], [X + 48, Y + A - 3], [X + 4, Y + A], [X - 2, Y + 38]];
+    poligono(laje); ctx.strokeStyle = "#121116"; ctx.lineWidth = 6; ctx.lineJoin = "round"; ctx.stroke();
+    const g = ctx.createLinearGradient(0, Y, 0, Y + A); g.addColorStop(0, pronto ? "#8b8a8c" : "#56565c"); g.addColorStop(0.5, pronto ? "#5d5d64" : "#3b3b42"); g.addColorStop(1, "#26262c"); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = "rgba(226,220,204,.35)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.lineCap = "round"; const v = (pronto ? 0.55 : 0.12) + (pronto ? 0.35 : 0.08) * pulso;
+    for (const p of [[[4, 30], [22, 36], [30, 52], [52, 60]], [[L - 4, 40], [L - 24, 34], [L - 34, 18], [L - 58, 10]]]) fissuraPedra(p.map(([x, y]) => [X + x, Y + y]), v);
+    textoCentral(pronto || trancado ? "BATALHAR" : "EM CONSTRUÇÃO", 179.5, pronto || trancado ? 530 : 528, pronto || trancado ? "bold 25px system-ui, sans-serif" : "bold 18px system-ui, sans-serif", pronto ? "#fff0d2" : "#cbbfa9");
+  } else if (tema === "fogo") {
     // ===== FOGO: PLACA DE MAGMA — obsidiana com veias de lava correndo, chifres de dragão nas pontas e labaredas por trás =====
     const cx = X + L / 2, placa = () => {
       ctx.beginPath(); ctx.moveTo(X + 30, Y + A); ctx.lineTo(X + L - 30, Y + A);

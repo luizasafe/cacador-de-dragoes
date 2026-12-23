@@ -1,6 +1,7 @@
 // Caçador de Dragão · texto da aba Novidades (a versão mais nova vai no começo)
 // Aba "Novidades" do lobby: a cada versão nova, acrescente um bloco NO COMEÇO da lista.
 const NOVIDADES = [
+  { versao: "1.94.0", itens: ["DRAGÃO DE PEDRA no lobby: um dragão novo, com carapaça de placas de pedra, musgo e cristais de âmbar no dorso. Deslize o carrossel até o último símbolo para vê-lo.","O Despertar da Montanha: de tempos em tempos ele para, o coração mineral acende e percorre o corpo, e as placas se abrem.","A batalha contra ele ainda está em construção."] },
   { versao: "1.93.4", itens: ["Os botões Dragão Nx e Dano ficam empilhados na coluna da direita, logo abaixo do FPS, para ficarem fáceis de alcançar com o polegar. O painel de Dano abre embaixo do botão."] },
   { versao: "1.93.3", itens: ["Topo da partida pensado para destros: o botão Dragão Nx foi para a coluna da direita, logo abaixo do FPS, ao alcance do polegar. PONTOS ficou no centro da barra.","As estatísticas ficaram menores e o painel agora tem exatamente o tamanho do texto, sem espaço sobrando."] },
   { versao: "1.93.2", itens: ["Topo da partida reorganizado numa barra só: engrenagem, Dragão Nx, PONTOS (com a PRESSÃO embaixo no Infinito), Dano e o botão ? ficam alinhados na mesma linha. As estatísticas, quando ligadas, aparecem logo abaixo da barra."] },
