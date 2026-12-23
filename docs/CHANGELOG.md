@@ -9,6 +9,21 @@
 
 ---
 
+## 1.93.5 — 2026-12-23
+
+### Corrigido
+- O jogo podia ficar pequeno no meio da tela do iPhone depois de girar o aparelho: o tamanho era calculado só no aviso de `resize`, que pode chegar antes de as medidas novas estarem prontas. Agora as medidas são conferidas a cada quadro e o canvas só é refeito quando elas mudam.
+
+### Arquivos
+- `js/nucleo/tela.js`: `ajustar` guarda as medidas usadas e ignora tamanho zero; nova função `conferirTela`.
+- `js/nucleo/loop.js`: chama `conferirTela` no começo de cada quadro.
+- Versão 1.93.5 em `js/config/versao.js`, `sw.js`, `index.html`, `docs/DEPLOY.md` e `NOVIDADES`.
+
+### Pendente
+- Validar em iPhone real.
+
+---
+
 ## 1.47.3 — 2026-12-09
 
 ### Corrigido
