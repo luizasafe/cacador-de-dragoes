@@ -31,9 +31,10 @@ const EXTRAS = ["manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.pn
 
 self.addEventListener("install", e => {
   const baixar = (c, p) => c.add(new Request(new URL(p, BASE).href, { cache: "reload" }));
+  const comVersao = p => /\.(js|css)$/.test(p) ? p + "?v=" + VERSAO_SW : p;   // o mesmo endereço que o index.html pede
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.all([...ARQUIVOS.map(p => baixar(c, p)), ...EXTRAS.map(p => baixar(c, p).catch(() => {}))]))   // um ícone faltando não impede a versão nova de assumir
+      .then(c => Promise.all([...ARQUIVOS.map(p => baixar(c, comVersao(p))), ...EXTRAS.map(p => baixar(c, p).catch(() => {}))]))   // um ícone faltando não impede a versão nova de assumir
       .then(() => self.skipWaiting())
   );
 });

@@ -6,7 +6,7 @@ Para quem for mexer no jogo (pessoa ou IA).
 
 Não há build nem módulos: os arquivos são scripts comuns que dividem o mesmo escopo global, carregados na ordem listada no `index.html`. Essa ordem importa. O que um arquivo executa **na abertura** só pode usar o que já foi carregado; dentro de funções chamadas depois, pode usar qualquer coisa.
 
-Ao criar um arquivo novo, inclua em dois lugares: `index.html` (tag `<script>`) e `ARQUIVOS` no `sw.js`.
+Ao criar um arquivo novo, inclua em dois lugares: `index.html` (tag `<script>`, com o `?v=` da versão) e `ARQUIVOS` no `sw.js`.
 
 ## Onde está cada coisa
 
