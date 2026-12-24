@@ -32,7 +32,7 @@ function desenharSeletorDragao() {                 // carrossel: o escolhido no 
     ctx.save(); ctx.translate(x, y); ctx.scale(raio / 14, raio / 14);
     const simbolo = cor => { ctx.fillStyle = cor; if (SIMBOLOS_DRAGAO[dr.id]) SIMBOLOS_DRAGAO[dr.id](); else { ctx.beginPath(); ctx.arc(0, 0, 4, 0, 7); ctx.fill(); } };
     simbolo("#cbbfa9");
-    if (livre && aceso > 0) { ctx.globalAlpha = alfa * aceso; simbolo(dr.cores.violeta || dr.cores.brilho); ctx.globalAlpha = alfa; }
+    if (livre && aceso > 0) { ctx.globalAlpha = alfa * aceso; simbolo(dr.cores.destaque || dr.cores.violeta || dr.cores.brilho); ctx.globalAlpha = alfa; }
     ctx.restore();
     if (!livre) desenharCadeado(x + raio * 0.65, y + raio * 0.5, sel ? 0.5 : 0.4, "#e8b23a");
     ctx.restore();                                  // fecha o grupo aberto por toqueLobby

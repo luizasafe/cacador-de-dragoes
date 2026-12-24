@@ -1,3 +1,10 @@
+## 1.95.0 — 2026-12-24
+
+### Alterado
+- Dragão de Pedra no lobby mais parecido com os outros: usa o mesmo corpo e a mesma cabeça deles, com cores de pedra. Saíram as placas, o musgo, as rachaduras e o platô do fundo; ficaram três grupos de cristais, a luz que percorre o corpo e O Despertar da Montanha, mais suave.
+
+---
+
 ## 1.94.0 — 2026-12-23
 
 ### Adicionado

@@ -11,7 +11,6 @@ function caixaRedonda(x, y, w, h, raio) {          // caminho de retângulo com 
 }
 function desenharDragaoLobby() {                   // o dragão escolhido, passeando no meio da tela, 
   moverDragaoLobby(dtQuadro);
-  if (dragLobby.id === "pedra") { desenharDragaoPedra(); return; }   // tem desenho próprio, em js/lobby/dragao-pedra.js
   const K = DRAGOES[dragaoSel].cores, T = tempo, D = dragLobby, B = D.corpo, n = B.length - 1, centro = LOBBY_ANDA.centro, C = 5;
   if (D.adormecido) {                               // adormecido, boiando na água: poça escura e marolas que se abrem e somem, sempre se mexendo
     const wx = centro[0], wy = centro[1] + 26;
@@ -57,11 +56,11 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
   if (K.juba) { const F2 = D.juba || 0; ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round"; ctx.lineJoin = "round";   // Celestial: aura de luz em volta do corpo (mais forte no rugido)
     for (const [lw, al] of [[44, 0.035], [28, 0.05]]) { ctx.strokeStyle = `rgba(255,238,200,${(al + 0.012 * Math.sin(T * 1.6)) * (1 + 1.2 * F2)})`; ctx.lineWidth = lw; ctx.beginPath(); P.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke(); }
     ctx.restore(); }
-  // 3) pernas (só no Dragão de Fogo), por baixo do corpo; os pés vão e vêm como se ele andasse
+  // 3) pernas (Fogo e Pedra), por baixo do corpo; os pés vão e vêm como se ele andasse
   if (K.pernas) for (const [f, fase] of [[0.3, 0], [0.55, Math.PI], [0.8, 0]]) {
     const i = Math.floor(n * f), p = P[i], [ux, uy] = TG[i], nx = -uy, ny = ux, w = larg(i) / 2;
     for (const s of [-1, 1]) {
-      const bal = 5 * Math.sin(T * 3.6 + fase + (s > 0 ? Math.PI : 0));
+      const bal = 5 * Math.sin((K.pedra ? D.passo : T) * 3.6 + fase + (s > 0 ? Math.PI : 0));
       const e = [p.x + nx * s * (w - 2), p.y + ny * s * (w - 2)], j = [e[0] + nx * s * 9 - ux * 5, e[1] + ny * s * 9 - uy * 5], ft = [j[0] + nx * s * 4 + ux * (6 + bal), j[1] + ny * s * 4 + uy * (6 + bal)];
       for (const [lw, cor] of [[8, K.contorno], [5, K.perna]]) { ctx.lineWidth = lw; ctx.strokeStyle = cor; ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(j[0], j[1]); ctx.lineTo(ft[0], ft[1]); ctx.stroke(); }
       ctx.lineWidth = 1.6; ctx.strokeStyle = K.ouro; const ga = Math.atan2(ny * s, nx * s);
@@ -91,6 +90,7 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
     }
     pedaco(a, b);
   }
+  if (K.pedra) detalhesPedra(P, TG);                // Pedra: o núcleo de luz e os cristais do dorso (js/lobby/dragao-pedra.js)
   if (K.juba) for (let i = 14; i < n - 14; i += 28) {   // Celestial: estrelas piscando pelo corpo (por cima da pele), alternando os lados
     const p = P[i], [ux, uy] = TG[i], sd = (i / 28 | 0) % 2 ? 1 : -1;
     estrela4(p.x - uy * sd * 3.5, p.y + ux * sd * 3.5, 1.3 + 0.8 * Math.max(0, Math.sin(T * 3 + i)), K.ouro);
@@ -115,13 +115,13 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
     for (let k = 0; k < 3; k++) { const c = T / 3.2 + k / 3, t = c - Math.floor(c); ctx.globalAlpha = Math.sin(Math.PI * t) * 0.9; ctx.fillStyle = "#e8f6ee"; ctx.font = `bold ${10 + 9 * t}px system-ui, sans-serif`; ctx.fillText(k % 2 ? "z" : "Z", hp.x + 22 + t * 22 + Math.sin(t * 6 + k) * 3, hp.y - 14 - t * 46); }
     ctx.restore();
   }
-  // 8) fumaça/brasas saindo do focinho (Fogo = brasas laranja; Jade = bolhinhas verdes)
-  { const bx = hp.x + Math.cos(hAng) * 43, by = hp.y + Math.sin(hAng) * 43, fogo = !K.galhada && !K.juba;
+  // 8) fumaça/brasas saindo do focinho (Fogo = brasas laranja; Jade = bolhinhas verdes; Pedra = poeira)
+  { const bx = hp.x + Math.cos(hAng) * 43, by = hp.y + Math.sin(hAng) * 43, fogo = !K.galhada && !K.juba && !K.pedra;
     ctx.globalCompositeOperation = "lighter";
     for (let k = 0; k < (dorme ? 0 : 7); k++) {
       const c = T / 1.7 + k / 7, t = c - Math.floor(c), s = Math.sin(Math.floor(c) * 12.9898 + k * 78.233) * 43758.5453, r = s - Math.floor(s) - 0.5;   // r: número "aleatório" fixo de cada baforada
       const x = bx + Math.cos(hAng) * t * 28 - Math.sin(hAng) * r * t * 22, y = by + Math.sin(hAng) * t * 28 + Math.cos(hAng) * r * t * 22 - t * 16;
-      ctx.globalAlpha = 0.75 * (1 - t); ctx.fillStyle = fogo ? (t < 0.45 ? "#ffc15a" : "#ff6a2a") : K.juba ? (t < 0.45 ? "#ffffff" : "#a9d8ff") : (t < 0.45 ? "#d4fff0" : "#5fe0b0");
+      ctx.globalAlpha = 0.75 * (1 - t); ctx.fillStyle = fogo ? (t < 0.45 ? "#ffc15a" : "#ff6a2a") : K.pedra ? (t < 0.45 ? "#8d867c" : "#5c5750") : K.juba ? (t < 0.45 ? "#ffffff" : "#a9d8ff") : (t < 0.45 ? "#d4fff0" : "#5fe0b0");
       ctx.beginPath(); ctx.arc(x, y, (fogo ? 1.4 : 1.2) + 2 * t, 0, 7); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }
