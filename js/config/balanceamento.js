@@ -9,11 +9,11 @@ const BAU_INICIO = { qtd: 3, vida: 0.3 };   // os primeiros "qtd" baús da parti
 const BAUS = { arma: [60, 120], melhoria: [30, 40] };   // [primeira parte com baú, a cada quantas partes] de cada tipo de baú
 const CHANCE_CLASSE = [40, 30, 20, 10];        // % da arma sorteada ser Básica, Avançada, Mítica ou Heróica (soma 100)
 const DPR_MAX = 2;                            // densidade máxima de pixels do canvas (iPhone = 3x; 2x é bem mais leve e quase não muda o visual)
-const geoArmas = () => { const n = Math.max(5, maxArmas()), w = Math.min(60, (332 - 8 * (n - 1)) / n); return { n, w, passo: w + 8 }; };   // barra de armas: 5 espaços de 60 px; com extras os espaços ficam mais estreitos
+const geoArmas = () => { const n = Math.max(5, maxArmas()), w = Math.min(60, (332 - 8 * (n - 1)) / n); return { n, w, passo: w + 8, x: 14, y: H - 50 + folgaBase, h: 40 }; };   // barra de armas: 5 espaços de 60 px; com extras os espaços ficam mais estreitos
 const MAX_ARMAS = 5;                          // limite de armas ao mesmo tempo durante a batalha
 const CRIT = 0.1;                             // chance de acerto crítico (dobra o dano; o número fica vermelho e grande)
 const NUM = 100;                              // só visual: multiplica os números mostrados (vida e dano) para dar a sensação de números grandes
 const CRESCE_TEMPO = 0.01;                    // a vida das partes também cresce com o tempo da partida: +1% por segundo
-const SKILL = { x: 322, y: 548, cargas: 2, congela: 4, recuo: 140 };   // habilidade "Pincelada": posição do botão, usos por partida, segundos de dragão preso, recuo (px)
+const SKILL = { x: 320, get y() { return 550 + folgaBase; }, cargas: 2, congela: 4, recuo: 140 };   // habilidade "Pincelada": posição do botão, usos por partida, segundos de dragão preso, recuo (px)
 const CRESCE_VIDA = 0.004;                    // cada parte destruída aumenta em 0,4% a vida das que sobram
 const TIERS = [{ nome: "Básica", cor: "#cfcfcf" }, { nome: "Avançada", cor: "#4aa3ff" }, { nome: "Mítica", cor: "#b377ff" }, { nome: "Heróica", cor: "#ffb000" }];

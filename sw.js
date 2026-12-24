@@ -2,7 +2,7 @@
  * A cada deploy, mude VERSAO_SW (use a mesma VERSAO de js/config/versao.js).
  * O navegador só procura atualização quando os bytes deste arquivo mudam.
  * Este arquivo NÃO acessa nem apaga localStorage: os saves ficam intactos. */
-const VERSAO_SW = "1.96.0";
+const VERSAO_SW = "1.96.1";
 // Prefixo próprio: o jogo antigo (cacador-de-dragao-publico) fica no mesmo domínio e apaga caches que começam com "cacador-"
 const PREFIXO = "dragoes-";
 const CACHE = PREFIXO + VERSAO_SW;

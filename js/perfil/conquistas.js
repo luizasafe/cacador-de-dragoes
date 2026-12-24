@@ -63,7 +63,7 @@ function desenharAvisoConq() {                     // faixa "CONQUISTA DESBLOQUE
   if (!avisoConq && avisosConq.length) { avisoConq = { c: avisosConq.shift(), t0: agora }; som("carta"); }
   if (!avisoConq) return;
   const u = (agora - avisoConq.t0) / 3400; if (u >= 1) { avisoConq = null; return; }
-  const ent = Math.max(0, Math.min(1, u / 0.08, (1 - u) / 0.08)), noJogo = tela === "jogo", y0 = noJogo ? H - 108 : 6, y = y0 + (noJogo ? 1 : -1) * (1 - ent) * 70;
+  const ent = Math.max(0, Math.min(1, u / 0.08, (1 - u) / 0.08)), noJogo = tela === "jogo", y0 = noJogo ? geoArmas().y - 58 : 6, y = y0 + (noJogo ? 1 : -1) * (1 - ent) * 70;
   ctx.save(); matrizBase(); ctx.globalAlpha = Math.min(1, ent * 1.5);   // mesma matriz base da tela (sem tremor nem zoom)
   ctx.fillStyle = "rgba(33,27,22,.96)"; ctx.fillRect(40, y, 280, 50); ctx.strokeStyle = "#e8b23a"; ctx.lineWidth = 2; ctx.strokeRect(40, y, 280, 50);
   ctx.beginPath(); ctx.arc(66, y + 25, 14, 0, 7); ctx.fillStyle = "#e8b23a"; ctx.fill();

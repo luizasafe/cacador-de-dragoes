@@ -10,9 +10,10 @@ let danoAberto = null; // arma cujos efeitos estão abertos no painel (toque na 
 const ROTULO_DANO = { veneno: "veneno", fogo: "queimadura", nuvem: "nuvem", buraco: "puxão", onda: "onda", pincel: "pincelada", solar: "raio", tinta: "explosão", gelo: "estilhaço" };   // nome do efeito no painel, a partir do "modo" do ferir()
 let verDano = false;  // painel de dano aberto? (a escolha fica salva no aparelho)
 try { verDano = localStorage.getItem("verDano") === "1"; } catch (e) {}
-// Topo da partida (para destros): barra com engrenagem | PONTOS (centro) | ?  e, na coluna da direita, o FPS e logo abaixo os botões de velocidade e Dano (ao alcance do polegar direito)
-const BOTAO_VEL = { x: 284, y: 61, w: 68, h: 28 };   // botão de velocidade do dragão (1x, 2x, 3x, 5x, 7x)
-const BOTAO_DANO = { x: 284, y: 95, w: 68, h: 28 };  // botão "Dano", logo abaixo do botão de velocidade (mesma coluna, fácil de alcançar); o desenho e o toque usam esta mesma área
+// Topo da partida: uma barra só, com engrenagem | PONTOS (embaixo, FPS e PRESSÃO) | Dragão Nx | Dano | ?. Em telas altas ela sobe (folgaTopo) e deixa o caminho do dragão livre.
+const BARRA = { get y() { return 22 - folgaTopo; }, engX: 30, ajudaX: 330, r: 16, pontosX: 54 };   // y = linha do meio da barra; engX e ajudaX = centro dos botões redondos
+const BOTAO_VEL = { x: 170, get y() { return BARRA.y - 14; }, w: 70, h: 28 };   // botão de velocidade do dragão (1x, 2x, 3x, 5x, 7x)
+const BOTAO_DANO = { x: 248, get y() { return BARRA.y - 14; }, w: 58, h: 28 };  // botão "Dano"; o desenho e o toque usam esta mesma área
 let supremas = [], seletor = null, slotsDados = 0, partidaEst = { crit: 0, suprema: 0, pincel: 0, vel: 99 }, estatSomada = false, checkConqT = 0;   // partidaEst = contadores desta partida (conquistas); estatSomada = já foram somados ao perfil no fim   // Formas Supremas atuais (nomes das armas), tela de escolha "qual sai" e quantos espaços extras já foram anunciados
 let mer = { est: 0, t: 0, prox: 30, sub: 0, rompe: 0, hx: 0, hy: 0 };   // Mergulho do Jade (est: 0 nada, 1 marolas/aviso, 2 submerso, 3 ofegante; sub = 0..1 quanto está debaixo da água; rompe = tempo da animação da Pincelada)
 let rug = { est: 0, t: 0, prox: 30, hx: 0, hy: 0, raio: 0 }, duplaFeita = false, prepAtual = SPRINT.prep;   // Rugido Celestial do Branco (est: 0 nada, 1 anúncio, 2 onda, 3 vulnerável) e sprint duplo

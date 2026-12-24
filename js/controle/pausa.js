@@ -25,6 +25,7 @@ try {
   if (Array.isArray(v) && padraoNovo) estatsOcultas = v;                        // já escolheu depois da mudança: respeita
   else { localStorage.setItem("estatsOcultas", JSON.stringify(estatsOcultas)); localStorage.setItem("estatsPadrao", "1"); }   // primeira vez com o padrão novo (inclui quem tinha tudo ligado): começa desligado
 } catch (e) {}
+const linhasEstats = () => ESTATS.map(l => l.filter(e => !estatsOcultas.includes(e.id)).map(e => e.texto()).join("   ")).filter(t => t);   // textos das estatísticas ligadas, uma linha por item
 function alternarEstat(id) {
   estatsOcultas = estatsOcultas.includes(id) ? estatsOcultas.filter(x => x !== id) : [...estatsOcultas, id];
   guardar("estatsOcultas", JSON.stringify(estatsOcultas));
