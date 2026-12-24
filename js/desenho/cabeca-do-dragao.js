@@ -67,15 +67,13 @@ function jubaRosto(K) {                            // sobrancelhas grossas, nari
 function desenharCabeca(h, ang) {                  // crânio, focinho, presas, chifres (ou galhada), olhos e bigodes (tudo desenhado "de lado", depois girado)
   const K = DRAGOES[dragaoSel].cores;
   ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(ang);
+  if (K.pedra) { cabecaPedra(K, ang); ctx.restore(); return; }   // rosto próprio, em js/lobby/dragao-pedra.js
   ctx.strokeStyle = K.ouro; ctx.lineWidth = 1.6; ctx.lineCap = "round";
   if (K.juba) { jubaCabeca(K); } else if (K.galhada) {                                 // Dragão de Jade: galhos ramificados e dois bigodes curtos
     ctx.lineWidth = 2.6;
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-2, s * 8); ctx.lineTo(-13, s * 14); ctx.lineTo(-26, s * 17); ctx.moveTo(-13, s * 14); ctx.lineTo(-23, s * 8); ctx.moveTo(-19, s * 16); ctx.lineTo(-25, s * 25); ctx.stroke(); }
     ctx.lineWidth = 1.6;
     for (const s of [-1, 1]) { const bal = Math.sin(tempo * 3 + s) * 4; ctx.beginPath(); ctx.moveTo(18, s * 3); ctx.quadraticCurveTo(27, s * (8 + bal), 35, s * (14 + bal)); ctx.stroke(); }
-  } else if (K.pedra) {                             // Dragão de Pedra: dois chifres grossos e curvos, sem bigodes
-    ctx.fillStyle = K.focinho; ctx.strokeStyle = K.contorno; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
-    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(3, s * 9); ctx.quadraticCurveTo(-13, s * 21, -28, s * 9); ctx.quadraticCurveTo(-14, s * 13, -7, s * 5); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   } else {
     for (const s of [-1, 1]) {                     // bigodes que balançam
       const bal = Math.sin(tempo * 3.2 + s) * 5;
@@ -88,7 +86,6 @@ function desenharCabeca(h, ang) {                  // crânio, focinho, presas, 
   ctx.beginPath(); ctx.ellipse(2, 0, 15, 12, 0, 0, 7); ctx.fill(); ctx.stroke();      // crânio
   ctx.beginPath(); ctx.ellipse(16, 0, 11, 7, 0, 0, 7); ctx.fill(); ctx.stroke();      // focinho
   ctx.fillStyle = K.focinho; ctx.beginPath(); ctx.ellipse(14, 0, 8, 3, 0, 0, 7); ctx.fill();
-  if (K.pedra) { ctx.fillStyle = K.ouro; ctx.strokeStyle = K.contorno; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-3, -3.6); ctx.lineTo(4, 0); ctx.lineTo(-3, 3.6); ctx.closePath(); ctx.fill(); ctx.stroke(); }   // cristal na testa
   if (K.juba) jubaRosto(K);   // brilho no focinho
   ctx.fillStyle = "#fff";
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(22, s * 3); ctx.lineTo(25, s * 5.5); ctx.lineTo(20, s * 5.5); ctx.fill(); }   // presas
