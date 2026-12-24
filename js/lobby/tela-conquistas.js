@@ -10,7 +10,7 @@ function guardarFixos() {                           // guarda o que está embaix
   ["gear", "star"].forEach(n => {
     const r = FIXOS[n], c = bkFixos[n], w = Math.round(r.w * k), h = Math.round(r.h * k);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    const x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.drawImage(cv, Math.round(r.x * k), Math.round(r.y * k), w, h, 0, 0, w, h);
+    const x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.drawImage(cv, Math.round(r.x * k), Math.round(r.y * k) + topoPx, w, h, 0, 0, w, h);
   });
   bkFixos.t = performance.now();
 }
@@ -28,8 +28,7 @@ function desenharFixosAba() {                       // roda depois de movDepois(
   const u = Math.min(1, (f.agora - f.t0) / f.dur), pp = facil(u, f.ida), de = f.de === "inicio" ? 1 : 0, para = f.para === "inicio" ? 1 : 0, a = de + (para - de) * pp;
   if (a < 0.01) return;
   guardarFixos();                                   // se houver outra troca no meio desta, a foto sai limpa também
-  const k = cv.width / W;
-  ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.globalAlpha = a;
+  ctx.save(); matrizBase(); ctx.globalAlpha = a;
   pressao("engrenagemLobby", 4, 4, 36, 36); engrenagemTraco(); ctx.restore();
   desenharBotaoConq();
   ctx.restore();
@@ -42,7 +41,7 @@ function desenharBotaoConq() {                     // botão ★ discreto no can
   ctx.restore();
 }
 function desenharConquistas() {                    // janela com a lista (mesma rolagem e botão FECHAR das Novidades)
-  ctx.fillStyle = "rgba(8,6,5,.82)"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(8,6,5,.82)"; pintarTudo();
   ctx.fillStyle = "#211b16"; ctx.fillRect(25, 90, 310, 475); ctx.strokeStyle = "#e8b23a"; ctx.lineWidth = 2; ctx.strokeRect(25, 90, 310, 475);
   const feitas = perfilJogador.conquistas, n = CONQUISTAS.filter(c => feitas[c.id]).length;
   textoCentral("CONQUISTAS", CX, 122, "bold 22px system-ui, sans-serif", "#e8b23a");

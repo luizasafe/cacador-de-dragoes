@@ -184,8 +184,8 @@ function desenharCarta(x, y, w, h, i, selecionada, noDeck, brilhando=false) {
 const BOTAO_DETALHE = { x: 48, y: 518, w: 264, h: 44 };   // pílula de SELECIONAR CARTA (o desenho e o toque usam esta mesma medida); termina em 562, acima da barra de baixo
 function desenharDetalheCarta(i) {
   const a = ARMAS[i], cor = TIERS[a.t].cor, cd = corDragao();
-  ctx.fillStyle = "rgba(8,6,5,.74)"; ctx.fillRect(0, 0, W, H);                    // véu suave (tela cheia: a animação dos pop-ups não o encolhe)
-  { const g = ctx.createRadialGradient(CX, 200, 20, CX, 200, 380); g.addColorStop(0, corAlfa(cd, 0.10)); g.addColorStop(1, corAlfa(cd, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }   // leve toque da cor do dragão
+  ctx.fillStyle = "rgba(8,6,5,.74)"; pintarTudo();                    // véu suave (tela cheia: a animação dos pop-ups não o encolhe)
+  { const g = ctx.createRadialGradient(CX, 200, 20, CX, 200, 380); g.addColorStop(0, corAlfa(cd, 0.10)); g.addColorStop(1, corAlfa(cd, 0)); ctx.fillStyle = g; pintarTudo(); }   // leve toque da cor do dragão
   ctx.save(); ctx.shadowColor = corAlfa(cd, 0.25); ctx.shadowBlur = 16; caixaRedonda(24, 72, 312, 500, 18); ctx.fillStyle = "rgba(20,16,13,.90)"; ctx.fill(); ctx.restore();   // painel arredondado e translúcido
   caixaRedonda(24, 72, 312, 500, 18); ctx.strokeStyle = corAlfa(cd, 0.55); ctx.lineWidth = 1.2; ctx.stroke();
   textoCentral("DETALHES DA CARTA", CX, 98, "bold 9px system-ui, sans-serif", "#8c7f6e");

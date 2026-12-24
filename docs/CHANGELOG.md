@@ -1,9 +1,30 @@
-## Próxima versão (número definido ao publicar)
+## 1.97.0 — 2026-12-24
 
 ### Adicionado
 - Batalha do Dragão de Pedra: caminho em labirinto de templo, cenário de pátio com círculo de runas, vida ×5 e as três dificuldades com progressão própria. Acorda depois de vencer o Celestial no Nanquim.
 - Poder único, os Selos de Runa (`js/partida/selos-de-runa.js`): ele para, as runas acendem e 2 ou 3 partes ganham um selo. Quebrar todas a tempo racha o corpo (dano ×1,6); se sobrar alguma, ele vira pedra (25% do dano) e avança. A habilidade do herói racha o dragão na hora.
 - Três conquistas novas, uma por dificuldade. "Mestre dos Dragões" passa a pedir também o Dragão de Pedra (quem já tem a conquista continua com ela).
+
+### Alterado
+- Dragão de Pedra sem patas, com lascas de rocha pontudas dos dois lados do corpo, no lobby e na batalha.
+- Enquanto está trancado, ele dorme de olhos fechados e com as runas apagadas.
+
+---
+
+## 1.96.0 — 2026-12-24
+
+### Alterado
+- Em telas mais altas que 9:16, o cenário preenche a tela inteira, no lobby e na batalha. Antes sobravam faixas vazias em cima e embaixo.
+- A área do jogo continua sendo 360x640, no meio da área segura do aparelho: toques, caminho do dragão, alcance dos tiros, dificuldade e recordes não mudam. O que fica fora dela é só desenho.
+
+### Arquivos
+- `js/nucleo/tela.js`: o canvas ocupa a altura toda; `foraTopo` e `foraBase` medem a sobra; `matrizBase`, `pintarTudo` e `molduraTela` são os ajudantes de desenho.
+- `js/desenho/cenarios.js` e `js/desenho/atmosfera.js`: cenários de batalha com sobra em cima e embaixo.
+- `js/animacao/transicoes.js`: fotos das transições na altura nova. Fundos, véus e barra de baixo do lobby estendidos.
+- `index.html` e `css/estilo.css`: `#tela` guarda o canvas; `#box` só mede a área segura.
+
+### Pendente
+- Validar em iPhone real.
 
 ---
 

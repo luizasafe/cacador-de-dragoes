@@ -35,7 +35,7 @@ function aureolaCaixa(x, y, w, h, raio, cor, forca) {   // brilho barato (sem sh
 }
 function desenharJanelaDific() {                    // Lobby 2.0: janela leve (tinta preta, contorno fino, cantos redondos); um cartão por dificuldade; gota = quão difícil é; trancadas mostram cadeado e o que falta
   const OURO = "#e8b23a", cd = corDragao();         // dourado = marca; cd = cor do dragão escolhido (detalhes e brilho)
-  ctx.fillStyle = "rgba(8,6,5,.82)"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(8,6,5,.82)"; pintarTudo();
   caixaRedonda(26, 112, 308, 420, 22); ctx.fillStyle = "rgba(13,10,9,.97)"; ctx.fill();
   ctx.save(); ctx.clip();                           // um clarão do dragão escolhido vindo do alto, só por dentro do painel
   const gp = ctx.createRadialGradient(CX, 112, 6, CX, 112, 260); gp.addColorStop(0, corAlfa(cd, 0.2)); gp.addColorStop(1, corAlfa(cd, 0));

@@ -6,7 +6,7 @@ function desenhar() {
   desenharFundoBatalha();                          // cenário do dragão escolhido
   (HEROIS[heroiSel].selo || desenharSelo)();       // mancha (ou selo) embaixo do dragão e do herói
   // dragão inteiro: corpo liso e contínuo (contorno, pele, brilho, escamas e espinhos), pernas, cauda e cabeça
-  const vis = partes.filter(p => p.viva && p.y > -30 && p.y < H + 30 && p.x > -30 && p.x < W + 30);
+  const vis = partes.filter(p => p.viva && p.y > -30 - foraTopo && p.y < H + 30 + foraBase && p.x > -30 && p.x < W + 30);
   const K = DRAGOES[dragaoSel].cores;
   const liga = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < SP * 2.2;           // vizinhas sem buraco no meio
   ctx.lineCap = "round"; ctx.lineJoin = "round";
@@ -208,7 +208,7 @@ function desenhar() {
       ctx.fillStyle = `rgba(190,225,255,${0.5 * f})`; ctx.beginPath(); ctx.arc(e.x, e.y, 22 * (1.3 - f * 0.3), 0, 7); ctx.fill();
       ctx.restore(); continue;
     }
-    if (e.flash) { ctx.save(); ctx.globalAlpha = 1; ctx.fillStyle = `rgba(${e.rgb},${e.a * Math.max(0, e.t / e.t0)})`; ctx.fillRect(-30, -30, W + 60, H + 60); ctx.restore(); continue; }   // clarão de tela cheia
+    if (e.flash) { ctx.save(); ctx.globalAlpha = 1; ctx.fillStyle = `rgba(${e.rgb},${e.a * Math.max(0, e.t / e.t0)})`; pintarTudo(); ctx.restore(); continue; }   // clarão de tela cheia
     if (e.arco) {                                  // corrente de Zeus: raio que salta de uma parte para outra
       const f = Math.max(0, e.t / 0.3);
       ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round"; ctx.lineJoin = "round";
@@ -278,7 +278,7 @@ function desenhar() {
     ctx.save();
     // moldura pulsante: o jogador percebe o perigo mesmo sem olhar para o texto
     ctx.globalAlpha = fase === 1 ? 0.16 + pulso * 0.18 : 0.18 + pulso * 0.25;
-    ctx.strokeStyle = cor; ctx.lineWidth = 7; ctx.strokeRect(4, 4, W - 8, H - 8);
+    ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
     ctx.globalAlpha = 1;
     ctx.textAlign = "center";
     caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(13,10,9,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
@@ -300,9 +300,9 @@ function desenhar() {
       const u = rug.raio / 430;
       ctx.globalAlpha = 0.9 * (1 - u * 0.7); ctx.strokeStyle = "#e8f6ff"; ctx.lineWidth = 12 * (1 - u) + 3; ctx.beginPath(); ctx.arc(rug.hx, rug.hy, Math.max(1, rug.raio), 0, 7); ctx.stroke();
       ctx.globalAlpha = 0.6 * (1 - u); ctx.strokeStyle = "#ffe9a0"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(rug.hx, rug.hy, Math.max(1, rug.raio * 0.84), 0, 7); ctx.stroke();
-      ctx.globalAlpha = 0.16 * (1 - u); ctx.fillStyle = "#cfe9ff"; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 0.16 * (1 - u); ctx.fillStyle = "#cfe9ff"; pintarTudo();
     }
-    ctx.globalAlpha = (rug.est === 1 ? 0.14 : rug.est === 2 ? 0.3 : 0.12) + pul * 0.18; ctx.strokeStyle = cor; ctx.lineWidth = 7; ctx.strokeRect(4, 4, W - 8, H - 8);
+    ctx.globalAlpha = (rug.est === 1 ? 0.14 : rug.est === 2 ? 0.3 : 0.12) + pul * 0.18; ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
     ctx.globalAlpha = 1; ctx.textAlign = "center";
     caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(10,14,26,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
     ctx.fillStyle = cor; ctx.font = "bold 14px system-ui, sans-serif";
@@ -316,7 +316,7 @@ function desenhar() {
   if (mer.est && !fim && !escolha) {                     // Mergulho do Jade: aviso, submerso e ofegante
     const Mh = DRAGOES[dragaoSel].mergulho, pul = 0.55 + 0.45 * Math.sin(tempo * (mer.est === 1 ? 12 : 9)), cor = mer.est === 3 ? "#ffd86a" : mer.est === 2 ? "#6fd3e0" : "#7fe0c0";
     ctx.save();
-    ctx.globalAlpha = (mer.est === 1 ? 0.14 : mer.est === 2 ? 0.22 : 0.12) + pul * 0.16; ctx.strokeStyle = cor; ctx.lineWidth = 7; ctx.strokeRect(4, 4, W - 8, H - 8);
+    ctx.globalAlpha = (mer.est === 1 ? 0.14 : mer.est === 2 ? 0.22 : 0.12) + pul * 0.16; ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
     ctx.globalAlpha = 1; ctx.textAlign = "center";
     caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(8,24,26,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
     ctx.fillStyle = cor; ctx.font = "bold 14px system-ui, sans-serif";
@@ -332,7 +332,7 @@ function desenhar() {
     const k = ondaTinta / 0.7;
     ctx.globalAlpha = 1 - k; ctx.strokeStyle = ehSol() ? "#ffd34a" : "#e8e2d0"; ctx.lineWidth = 14 * (1 - k) + 2;
     ctx.beginPath(); ctx.arc(CX, CY, 20 + k * (ehSol() ? 400 : 280), 0, 7); ctx.stroke();
-    if (ehSol()) { ctx.globalAlpha = 0.22 * (1 - k); ctx.fillStyle = "#fff2b8"; ctx.fillRect(0, 0, W, H); }   // clarão suave da Esplendor
+    if (ehSol()) { ctx.globalAlpha = 0.22 * (1 - k); ctx.fillStyle = "#fff2b8"; pintarTudo(); }   // clarão suave da Esplendor
     ctx.globalAlpha = 1;
   }
   pressao("ajuda", 318, 8, 28, 28);
@@ -353,7 +353,7 @@ function desenhar() {
     ctx.restore();
   }
   const GA = geoArmas();
-  { const gb = ctx.createLinearGradient(0, H - 66, 0, H); gb.addColorStop(0, "rgba(10,8,7,0)"); gb.addColorStop(1, "rgba(10,8,7,.6)"); ctx.fillStyle = gb; ctx.fillRect(0, H - 66, W, 66); }   // véu suave embaixo, como a barra do lobby
+  { const gb = ctx.createLinearGradient(0, H - 66, 0, H); gb.addColorStop(0, "rgba(10,8,7,0)"); gb.addColorStop(1, "rgba(10,8,7,.6)"); ctx.fillStyle = gb; ctx.fillRect(-30, H - 66, W + 60, 66 + foraBase + 30); }   // véu suave embaixo, como a barra do lobby
   for (let k = 0; k < GA.n; k++) {                 // barra de armas (cresce com os espaços extras do Infinito)
     const x = 14 + k * GA.passo, y = H - 50, w = GA.w, ok = k < meus.length, a = ok ? ARMAS[meus[k]] : null, sel = ok && meus[k] === armaSel;
     pressao("arma" + k, x, y, w, 40, ok);
@@ -370,7 +370,7 @@ function desenhar() {
   else if (fim) {                                  // telas de fim de jogo, com o resumo da partida
     const _jf = janelaIni("fim");
     const perdeu = fim === "derrota", mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
-    ctx.fillStyle = perdeu ? "rgba(60,0,0,.85)" : "rgba(0,0,0,.75)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = perdeu ? "rgba(60,0,0,.85)" : "rgba(0,0,0,.75)"; pintarTudo();
     ctx.fillStyle = "#f2e3c6"; ctx.textAlign = "center"; ctx.font = "24px system-ui, sans-serif";
     if (perdeu) { ctx.fillText("O dragão te alcançou.", CX, 150); ctx.fillText("Você perdeu!", CX, 184); }
     else ctx.fillText("Dragão derrotado!", CX, 170);
@@ -413,8 +413,8 @@ function desenhar() {
     janelaFim(_jf);  }
   if (escolha) {                                   // tela de cartas
     const _je = janelaIni("escolha");
-    ctx.fillStyle = "rgba(8,6,5,.9)"; ctx.fillRect(-20, -20, W + 40, H + 40);
-    { const g = ctx.createRadialGradient(CX, 70, 10, CX, 70, 340); g.addColorStop(0, corAlfa(cd, 0.18)); g.addColorStop(1, corAlfa(cd, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }   // clarão do dragão escolhido vindo do alto
+    ctx.fillStyle = "rgba(8,6,5,.9)"; pintarTudo();
+    { const g = ctx.createRadialGradient(CX, 70, 10, CX, 70, 340); g.addColorStop(0, corAlfa(cd, 0.18)); g.addColorStop(1, corAlfa(cd, 0)); ctx.fillStyle = g; pintarTudo(); }   // clarão do dragão escolhido vindo do alto
     textoCentral(escolha.titulo, CX, 88, "bold 20px system-ui, sans-serif", OURO_B);
     { const g = ctx.createLinearGradient(CX - 76, 0, CX + 76, 0); g.addColorStop(0, corAlfa(cd, 0)); g.addColorStop(0.5, corAlfa(cd, 0.95)); g.addColorStop(1, corAlfa(cd, 0));   // filete sob o título, na cor do dragão
       ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(CX - 76, 100); ctx.lineTo(CX + 76, 100); ctx.stroke(); ctx.lineCap = "butt"; }
@@ -440,7 +440,7 @@ function desenhar() {
       ctx.fillStyle = "#cbbfa9"; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("sem pegar nenhuma arma nova", CX, 604);
     }
     if (confirmaSup) {                               // caixa de confirmação da Forma Suprema
-      ctx.fillStyle = "rgba(8,6,5,.84)"; ctx.fillRect(-20, -20, W + 40, H + 40);
+      ctx.fillStyle = "rgba(8,6,5,.84)"; pintarTudo();
       caixaRedonda(30, 170, 300, 270, 22); ctx.fillStyle = "rgba(24,17,8,.98)"; ctx.fill();
       aureolaCaixa(30, 170, 300, 270, 22, "#ffd34a", 0.7);
       caixaRedonda(30, 170, 300, 270, 22); ctx.strokeStyle = "rgba(255,211,74,.75)"; ctx.lineWidth = 1.4; ctx.stroke();
@@ -456,7 +456,7 @@ function desenhar() {
       });
     }
     if (seletor) {                                   // tela "qual sai": lista de armas (ou Supremas) para trocar
-      ctx.fillStyle = "rgba(8,6,5,.88)"; ctx.fillRect(-20, -20, W + 40, H + 40);
+      ctx.fillStyle = "rgba(8,6,5,.88)"; pintarTudo();
       ctx.textAlign = "center"; ctx.fillStyle = "#7fd4ff"; ctx.font = "bold 17px system-ui, sans-serif"; ctx.fillText(seletor.titulo, CX, 84);
       ctx.fillStyle = "#cbbfa9"; ctx.font = "12px system-ui, sans-serif"; ctx.fillText(seletor.sub, CX, 106, 300);
       seletor.itens.forEach((it, k) => {
@@ -480,7 +480,7 @@ function desenhar() {
   if (ajuda) {                                     // tela de ajuda: resumo do jogo, uma página por assunto
     const _ja = janelaIni("ajuda");
     const pg = AJUDA[paginaAjuda];
-    ctx.fillStyle = "rgba(10,8,6,.97)"; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = "rgba(10,8,6,.97)"; pintarTudo();
     ctx.textAlign = "center"; ctx.fillStyle = "#e8b23a"; ctx.font = "bold 22px system-ui, sans-serif"; ctx.fillText(pg.titulo, CX, 74);
     ctx.textAlign = "right"; ctx.fillStyle = "#8c7f6e"; ctx.font = "20px system-ui, sans-serif"; ctx.fillText("✕", 340, 36);
     ctx.textAlign = "left";

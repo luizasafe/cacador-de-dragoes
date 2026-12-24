@@ -105,7 +105,7 @@ Além desses: `js/pwa.js` registra o Service Worker e `css/estilo.css` tem o est
 ## O que é
 
 ```text
-O QUE É: jogo de celular (PWA) em HTML, CSS e JavaScript puro, sem etapa de build. Desenha num <canvas> 2D de 360x640 (W x H), escalado para a tela em ajustar() (variável "escala").
+O QUE É: jogo de celular (PWA) em HTML, CSS e JavaScript puro, sem etapa de build. Desenha num <canvas> 2D de 360x640 (W x H), escalado para a tela em ajustar() (variável "escala"). Em telas mais altas, o canvas vai de ponta a ponta e a sobra acima de y = 0 e abaixo de y = H (foraTopo, foraBase) recebe só cenário: fundo de tela cheia usa pintarTudo(), e nenhuma regra do jogo depende dela.
   Sem imagens, sem bibliotecas e sem arquivos de som: tudo é desenhado e sintetizado por código. O projeto tem index.html, css/, js/, sw.js (cache offline),
   manifest.webmanifest e a pasta icons/. Nomes de funções e variáveis são em português.
 ```

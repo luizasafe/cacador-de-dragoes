@@ -1,6 +1,6 @@
 // Caçador de Dragão · painel de pausa e fim de partida
 function desenharPainel() {                       // menu de pausa e opções, no estilo tinta preta e dourado
-  ctx.fillStyle = "rgba(8,6,5,.84)"; ctx.fillRect(-20, -20, W + 40, H + 40);     // escurece o jogo por trás
+  ctx.fillStyle = "rgba(8,6,5,.84)"; pintarTudo();     // escurece o jogo por trás
   const cd = corDragao();                            // Lobby 2.0: painel leve, brilho e contorno na cor do dragão
   caixaRedonda(40, 136, 280, 384, 22); ctx.fillStyle = "rgba(13,10,9,.97)"; ctx.fill();
   ctx.save(); ctx.clip(); const gp = ctx.createRadialGradient(CX, 136, 6, CX, 136, 260); gp.addColorStop(0, corAlfa(cd, 0.2)); gp.addColorStop(1, corAlfa(cd, 0)); ctx.fillStyle = gp; ctx.fillRect(40, 136, 280, 384); ctx.restore();
@@ -33,7 +33,7 @@ function desenharBotaoFim(texto) {                // botão das telas de fim; ap
   ctx.restore();
 }
 function desenharBauFinal() {                      // tela do baú do fim da partida: quantas cópias cada carta ganhou e se subiu de nível
-  ctx.fillStyle = "rgba(10,8,6,.95)"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(10,8,6,.95)"; pintarTudo();
   textoCentral("BAÚ DA RODADA", CX, 80, "bold 22px system-ui, sans-serif", "#e8b23a");
   textoCentral(bauFinal.total + (bauFinal.total === 1 ? " carta encontrada" : " cartas encontradas"), CX, 104, "13px system-ui, sans-serif", "#cbbfa9");
   bauFinal.itens.forEach((it, k) => {

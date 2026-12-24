@@ -54,7 +54,7 @@ function selosNaBatalha() {                         // o alvo em volta de cada p
 function avisoDosSelos() {
   const Z = DRAGOES[dragaoSel].selos, e = selo.est, n = selo.partes.length, pul = 0.55 + 0.45 * Math.sin(tempo * (e === 1 ? 12 : 9)), cor = e === 3 ? "#ffd86a" : e === 2 ? "#c3c8cf" : "#8fe0ff";
   ctx.save();
-  ctx.globalAlpha = (e === 2 ? 0.24 : 0.13) + pul * 0.16; ctx.strokeStyle = cor; ctx.lineWidth = 7; ctx.strokeRect(4, 4, W - 8, H - 8);
+  ctx.globalAlpha = (e === 2 ? 0.24 : 0.13) + pul * 0.16; ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
   ctx.globalAlpha = 1; ctx.textAlign = "center";
   caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(12,22,31,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
   ctx.fillStyle = cor; ctx.font = "bold 14px system-ui, sans-serif";
@@ -66,10 +66,11 @@ function avisoDosSelos() {
 }
 
 // ----- cenário: pátio de um templo antigo, lajes escuras com um círculo de runas no chão -----
-function fundoPedraBatalha(b, l) {                  // b = base, l = brilho (só as runas e os veios de luz)
+function fundoPedraBatalha(b, l, topo, base) {     // b = base, l = brilho (só as runas); topo/base = sobra para telas altas
   const sf = sorteioFixo, man = (g, x, y, r, cor, a) => { const m = g.createRadialGradient(x, y, 0, x, y, r); m.addColorStop(0, `rgba(${cor},${a})`); m.addColorStop(1, `rgba(${cor},0)`); g.fillStyle = m; g.fillRect(x - r, y - r, r * 2, r * 2); };
-  b.fillStyle = "#0a1016"; b.fillRect(0, 0, W, H);
-  for (let j = 0, y = -12; y < H; j++, y += 52) for (let x = j % 2 ? -46 : -10, k = 0; x < W; k++) {   // lajes em fiadas desencontradas
+  b.fillStyle = "#0a1016"; b.fillRect(0, -topo, W, H + topo + base);
+  const j0 = -Math.ceil(topo / 52);
+  for (let j = j0, y = -12 + j0 * 52; y < H + base; j++, y += 52) for (let x = j % 2 ? -46 : -10, k = 0; x < W; k++) {   // lajes em fiadas desencontradas
     const w = 62 + 34 * sf(j * 17 + k + 40), t = 17 + 6 * sf(j * 13 + k * 3 + 7);
     b.fillStyle = `rgb(${t},${t + 7},${t + 14})`; b.beginPath(); b.rect(x + 1, y + 1, w - 2, 50); b.fill();
     b.strokeStyle = "rgba(170,205,225,.05)"; b.lineWidth = 1; b.beginPath(); b.moveTo(x + 2, y + 50); b.lineTo(x + 2, y + 2); b.lineTo(x + w - 2, y + 2); b.stroke();
@@ -83,18 +84,18 @@ function fundoPedraBatalha(b, l) {                  // b = base, l = brilho (só
     g.restore();
   }
   man(b, CX, CY, 220, "0,0,0", 0.28);
-  for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H]]) man(b, x, y, 170, "0,0,0", 0.45);
+  for (const [x, y] of [[0, -topo], [W, -topo], [0, H + base], [W, H + base]]) man(b, x, y, 170, "0,0,0", 0.45);
 }
 function poeiraPedraBatalha() {                     // pontos de luz subindo devagar, só pelas laterais (o centro fica limpo)
-  const T = tempo, sf = sorteioFixo; ctx.save();
+  const T = tempo, sf = sorteioFixo, base = H + foraBase, sobe = base + foraTopo; ctx.save();
   for (let k = 0; k < 26; k++) { const a = sf(k + 1), b = sf(k + 101), c = sf(k + 201), t = (T / (11 + 8 * a) + b) % 1, x = (c < 0.5 ? c * 180 : 270 + (c - 0.5) * 180) + Math.sin(T * (0.3 + 0.3 * a) + k) * 12;
-    ctx.globalAlpha = Math.sin(Math.PI * t) * (0.22 + 0.2 * a); ctx.fillStyle = k % 3 ? "#9adcf5" : "#d8d3c1"; ctx.beginPath(); ctx.arc(x, H + 10 - t * (H + 20), 0.8 + 1.1 * b, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = Math.sin(Math.PI * t) * (0.22 + 0.2 * a); ctx.fillStyle = k % 3 ? "#9adcf5" : "#d8d3c1"; ctx.beginPath(); ctx.arc(x, base + 10 - t * (sobe + 20), 0.8 + 1.1 * b, 0, 7); ctx.fill(); }
   ctx.restore();
 }
 function molduraPedraBatalha(luz) {                 // névoa azul nas bordas e cantos de moldura grega
   const T = tempo;
-  ctx.globalAlpha = 0.14 + 0.04 * Math.sin(T * 0.7); ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${luz},${0.26 + 0.08 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; ctx.strokeRect(3, 3, W - 6, H - 6);
+  ctx.globalAlpha = 0.14 + 0.04 * Math.sin(T * 0.7); pintarTudo();
+  ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${luz},${0.26 + 0.08 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; molduraTela(3);
   ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = `rgba(${luz},.5)`; ctx.lineWidth = 1.6;
-  for (const s of [1, -1]) { const x = s > 0 ? 6 : W - 6; ctx.beginPath(); [[0, 40], [0, 0], [40, 0], [40, 9], [31, 9], [31, 5]].forEach(([u, v], k) => k ? ctx.lineTo(x + s * u, 6 + v) : ctx.moveTo(x + s * u, 6 + v)); ctx.stroke(); }
+  for (const s of [1, -1]) { const x = s > 0 ? 6 : W - 6; ctx.beginPath(); [[0, 40], [0, 0], [40, 0], [40, 9], [31, 9], [31, 5]].forEach(([u, v], k) => k ? ctx.lineTo(x + s * u, 6 - foraTopo + v) : ctx.moveTo(x + s * u, 6 - foraTopo + v)); ctx.stroke(); }
 }

@@ -4,8 +4,8 @@ html, body { margin: 0; height: 100%; background-color: var(--fundo); overflow: 
 html { min-height: 100%; min-height: -webkit-fill-available; }
 body { position: fixed; inset: 0; width: 100%; }   /* cobre a viewport inteira (inclusive a área segura do iPhone): sem faixa branca atrás da barra de baixo */
 @supports (height: 100dvh) { html, body { height: 100dvh; } }
-#box { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px);
-  display: flex; align-items: center; justify-content: center; }
+#tela { position: fixed; inset: 0; display: flex; align-items: flex-start; justify-content: center; }   /* tela inteira: o canvas vai de ponta a ponta na altura */
+#box { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px); visibility: hidden; pointer-events: none; }   /* só mede a área segura (sem o relógio e a barra do iPhone), onde ficam os botões */
 #saveBox { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
   background: rgba(10,8,6,.92); overflow: auto; touch-action: auto; user-select: text; -webkit-user-select: text; }
 /* Transições da caixa de exportar/importar: em vez de display:none, ela fica invisível e some/entra com fade + deslize */
