@@ -4,7 +4,7 @@ O GitHub Pages publica a branch `main` direto, sem build.
 
 1. Altere `VERSAO` em `js/config/versao.js`.
 2. Altere `VERSAO_SW` em `sw.js` para o **mesmo valor**.
-   E troque o `?v=` de todos os arquivos no `index.html` (localizar e substituir `?v=1.96.0` pela versão nova). Sem isso, quem abre o jogo logo depois de publicar pode receber a página nova com código velho.
+   E troque o `?v=` de todos os arquivos no `index.html` (localizar e substituir `?v=1.96.1` pela versão nova). Sem isso, quem abre o jogo logo depois de publicar pode receber a página nova com código velho.
 3. Acrescente um bloco no **começo** de `NOVIDADES` (`js/dados/novidades.js`) e uma entrada em `docs/CHANGELOG.md`.
 4. Criou arquivo de código? Inclua no `index.html` e em `ARQUIVOS` no `sw.js`. Imagem ou som novo vai em `EXTRAS`.
 5. Depois de publicar, abra o jogo no celular, feche, abra de novo e confira a versão no lobby.

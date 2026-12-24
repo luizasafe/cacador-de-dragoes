@@ -9,8 +9,9 @@ function medirFps(agora) {
   if (passou >= 500) { fps = Math.round(quadros * 1000 / passou); quadros = 0; inicioContagem = agora; }
 }
 // Painel de dano (só no jogo): lista ao vivo do dano de cada arma nesta partida, do maior para o menor.
+// Abre embaixo da barra do topo ou, com as estatísticas ligadas, embaixo delas.
 // Cada linha: ícone, nome, valor, % do total e uma barra de fundo (a maior arma enche a linha toda). Vazio = "Sem dano ainda".
-const PAINEL_DANO = { x: BOTAO_DANO.x + BOTAO_DANO.w - 168, y: BOTAO_DANO.y + BOTAO_DANO.h + 4, w: 168, linha: 20, maxLinhas: 6 };
+const PAINEL_DANO = { x: W - 14 - 168, get y() { const n = linhasEstats().length; return BARRA.y + 24 + (n ? n * 15 + 14 : 0); }, w: 168, linha: 20, maxLinhas: 6 };
 function linhasDano() {                             // monta as linhas do painel (o desenho e o toque usam esta mesma conta)
   const P = PAINEL_DANO;
   let lista = Object.entries(danoArmas).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
