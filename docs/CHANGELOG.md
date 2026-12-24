@@ -1,3 +1,12 @@
+## 1.95.0 — 2026-12-24
+
+### Alterado
+- Dragão de Pedra redesenhado no lobby como um guardião antigo, estátua de templo: usa o mesmo corpo dos outros dragões, em pedra clara. Saíram as placas, o musgo, os cristais de âmbar e o platô do fundo.
+- Marca própria: runas nas costas que acendem uma a uma e um anel de runas em volta da cabeça, que se abre no despertar. Rosto de leão de templo, com olhos de luz sem pupila.
+- Fundo de colunas de templo e símbolo novo no carrossel.
+
+---
+
 ## 1.94.0 — 2026-12-23
 
 ### Adicionado

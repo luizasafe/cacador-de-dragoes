@@ -217,5 +217,5 @@ function moverDragaoLobby(dt) {                     // o dragão escolhe um dest
 }
 const FAISCAS_LOBBY = [[70,200],[300,215],[48,300],[318,330],[120,372],[250,190],[208,372],[92,258]];   // posições das estrelinhas que piscam em volta do dragão
 // Lobby 2.0: cor de detalhe do dragão escolhido (o Celestial usa o violeta, porque o "brilho" dele é branco)
-const corDragao = () => { const K = DRAGOES[dragaoSel].cores; return K.violeta || K.brilho; };
+const corDragao = () => { const K = DRAGOES[dragaoSel].cores; return K.destaque || K.violeta || K.brilho; };
 const corAlfa = (hex, a) => { const n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; };   // "#rrggbb" + transparência -> "rgba(...)" (para brilhos e gradientes)
