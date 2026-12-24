@@ -56,14 +56,13 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
   if (K.juba) { const F2 = D.juba || 0; ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round"; ctx.lineJoin = "round";   // Celestial: aura de luz em volta do corpo (mais forte no rugido)
     for (const [lw, al] of [[44, 0.035], [28, 0.05]]) { ctx.strokeStyle = `rgba(255,238,200,${(al + 0.012 * Math.sin(T * 1.6)) * (1 + 1.2 * F2)})`; ctx.lineWidth = lw; ctx.beginPath(); P.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke(); }
     ctx.restore(); }
-  // 3) pernas (Fogo e Pedra), por baixo do corpo; os pés vão e vêm como se ele andasse
+  // 3) pernas (Fogo), por baixo do corpo; os pés vão e vêm como se ele andasse
   if (K.pernas) for (const [f, fase] of [[0.3, 0], [0.55, Math.PI], [0.8, 0]]) {
     const i = Math.floor(n * f), p = P[i], [ux, uy] = TG[i], nx = -uy, ny = ux, w = larg(i) / 2;
     for (const s of [-1, 1]) {
-      const bal = 5 * Math.sin((K.pedra ? D.passo : T) * 3.6 + fase + (s > 0 ? Math.PI : 0));
+      const bal = 5 * Math.sin(T * 3.6 + fase + (s > 0 ? Math.PI : 0));
       const e = [p.x + nx * s * (w - 2), p.y + ny * s * (w - 2)], j = [e[0] + nx * s * 9 - ux * 5, e[1] + ny * s * 9 - uy * 5], ft = [j[0] + nx * s * 4 + ux * (6 + bal), j[1] + ny * s * 4 + uy * (6 + bal)];
       for (const [lw, cor] of [[8, K.contorno], [5, K.perna]]) { ctx.lineWidth = lw; ctx.strokeStyle = cor; ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(j[0], j[1]); ctx.lineTo(ft[0], ft[1]); ctx.stroke(); }
-      if (K.pedra) { pataPedra(ft[0], ft[1], Math.atan2(ny * s * 0.8 + uy * 0.6, nx * s * 0.8 + ux * 0.6), K); continue; }
       ctx.lineWidth = 1.6; ctx.strokeStyle = K.ouro; const ga = Math.atan2(ny * s, nx * s);
       for (const d of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(ft[0], ft[1]); ctx.lineTo(ft[0] + Math.cos(ga + d) * 6.5, ft[1] + Math.sin(ga + d) * 6.5); ctx.stroke(); }
     }
@@ -88,7 +87,7 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
         for (const s of [-1, 1]) tufo(p.x + nx * s * (w - 2.5), p.y + ny * s * (w - 2.5), Math.atan2(ny * s * 0.8 - uy * 0.7, nx * s * 0.8 - ux * 0.7) + sw, L, 2.6, 0.15, i % 8 ? K.lilas : K.ouro, K.contorno);
         continue; }
       ctx.lineWidth = 1.2; ctx.strokeStyle = K.contorno; ctx.fillStyle = K.ouro;
-      if (K.pedra) { ctx.fillStyle = K.focinho; ctx.beginPath(); ctx.arc(p.x + nx * (w + 0.5), p.y + ny * (w + 0.5), 1.4 + tam * 0.36, 0, 7); ctx.fill(); ctx.stroke(); continue; }   // Pedra: seixos redondos em vez de espinhos
+      if (K.pedra) { rochasPedra(p.x, p.y, ux, uy, w - 1, (i % 2 ? 7.5 : 10) * (0.45 + 0.55 * Math.min(1, i / 50)), K); continue; }   // Pedra: lascas de rocha dos dois lados, alternando grandes e pequenas
       ctx.beginPath(); ctx.moveTo(p.x + nx * w - ux * 3.5, p.y + ny * w - uy * 3.5); ctx.lineTo(p.x + nx * (w + tam) - ux * 6, p.y + ny * (w + tam) - uy * 6); ctx.lineTo(p.x + nx * w + ux * 3.5, p.y + ny * w + uy * 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
     pedaco(a, b);

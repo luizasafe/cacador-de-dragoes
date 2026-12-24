@@ -7,6 +7,7 @@ const TEMAS_BATALHA = {
   fogo:   { acento: "#ff8a3d", destaque: "#ffb35a", ativo: "#ff6a2a", texto: "#e6c7b0", painel: "rgba(58,26,18,.84)", painel2: "#3a1a12", borda: "#7a3a28", luz: "255,96,34" },
   jade:   { acento: "#7fe0c0", destaque: "#b4f2dc", ativo: "#5fe0b0", texto: "#bcd8cf", painel: "rgba(18,46,44,.84)", painel2: "#122e2c", borda: "#2f6a60", luz: "86,214,180" },
   branco: { acento: "#e9c65f", destaque: "#fff0b8", ativo: "#c9a2ff", texto: "#d8d0ee", painel: "rgba(30,20,70,.84)", painel2: "#1e1446", borda: "#5a4a98", luz: "200,160,255" },
+  pedra:  { acento: "#8fd8f2", destaque: "#c9f1ff", ativo: "#7fe3ff", texto: "#cdd6d8", painel: "rgba(24,38,50,.84)", painel2: "#182632", borda: "#47606e", luz: "90,180,225" },
 };
 const temaB = () => TEMA_BATALHA_ATIVO ? (TEMAS_BATALHA[DRAGOES[dragaoSel].id] || TEMAS_BATALHA.padrao) : TEMAS_BATALHA.padrao;
 const vinhetasBatalha = {};                        // gradientes das bordas, criados uma vez por dragão
@@ -26,7 +27,8 @@ function desenharAtmosferaBatalha() {              // moldura viva do dragão: b
     ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${t.luz},${0.26 + 0.1 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; molduraTela(3);
     ctx.globalCompositeOperation = "source-over";
     for (const s of [-1, 1]) for (let k = 0; k < 5; k++) tufo(s < 0 ? 2 : W - 2, 2 - foraTopo, (s < 0 ? 0.35 + k * 0.2 : Math.PI - 0.35 - k * 0.2) + Math.sin(T * 1.4 + k + s) * 0.08, 38 - k * 3, 4, s * 0.18, k % 2 ? "rgba(255,226,150,.5)" : "rgba(255,247,220,.42)", null);
-  } else {
+  } else if (id === "pedra") molduraPedraBatalha(t.luz);
+  else {
     ctx.globalAlpha = 0.16 + 0.05 * Math.sin(T * 0.7); pintarTudo();                                                  // névoa esmeralda nas bordas
     ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${t.luz},${0.26 + 0.1 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; molduraTela(3);
     ctx.globalCompositeOperation = "source-over"; ctx.lineCap = "round";                                                          // pinceladas de tinta nos cantos de cima
@@ -58,6 +60,7 @@ function desenharFundoBatalha() {
       ctx.globalAlpha = Math.sin(Math.PI * t) * (0.3 + 0.25 * a); ctx.fillStyle = k % 3 ? "#ffe3a0" : "#e6dcff"; ctx.beginPath(); ctx.arc(x, base + 10 - t * (sobe + 20), 0.9 + 1.4 * b, 0, 7); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
+  if (id === "pedra") poeiraPedraBatalha();
   if (id === "jade") {                             // marolas de tinta e carpas distantes, tudo calculado pelo tempo (nada é guardado)
     const T = tempo;
     ctx.save(); ctx.lineCap = "round"; ctx.strokeStyle = "#b9ccd2";

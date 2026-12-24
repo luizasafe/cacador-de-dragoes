@@ -46,6 +46,7 @@ function criarFundoBatalha(id, topo, base) {       // topo/base = quanto desenha
   const E = 2, alt = H + topo + base, pronto = f => Object.assign(f, { topo, base, alt }), nova = () => { const c = document.createElement("canvas"); c.width = W * E; c.height = alt * E; const g = c.getContext("2d"); g.scale(E, E); g.translate(0, topo); g.lineCap = g.lineJoin = "round"; return [c, g]; };
   const [cb, b] = nova(), [cl, l] = nova(), fogo = id === "fogo";
   if (id === "branco") { fundoBrancoBatalha(b, l, topo, alt); return pronto([cb, cl]); }
+  if (id === "pedra") { fundoPedraBatalha(b, l, topo, base); return pronto([cb, cl]); }
   const gr = b.createLinearGradient(0, 0, 0, H);
   (fogo ? ["#0f0a09", "#150d0b", "#24100a"] : ["#080e0d", "#0a1713", "#0e2a21"]).forEach((c, i) => gr.addColorStop(i / 2, c));
   b.fillStyle = gr; b.fillRect(0, -topo, W, alt);

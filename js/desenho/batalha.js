@@ -21,6 +21,7 @@ function desenhar() {
       for (const d of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.lineTo(f[0] + Math.cos(ga + d) * 6, f[1] + Math.sin(ga + d) * 6); ctx.stroke(); }   // garras
     }
   }
+  if (K.pedra) rochasPedraBatalha(vis, liga, K);                                 // Pedra: lascas de rocha dos dois lados, por baixo do corpo
   for (let pf = vis.length - 1; pf >= 0; ) {                                     // cada trecho conectado é desenhado como uma única forma contínua
     let pi = pf;
     while (pi > 0 && liga(vis[pi], vis[pi - 1])) pi--;                            // só separa onde existe uma parte destruída
@@ -77,7 +78,7 @@ function desenhar() {
     ctx.lineWidth = 9; ctx.strokeStyle = congelado > 0 ? (ehSol() ? "#ffd34a" : "#6d74a8") : K.brilho; linhaCentral();
     ctx.lineCap = "butt"; ctx.lineDashOffset = (pts[0].i * SP) % (K.d1[0] + K.d1[1]);
     ctx.setLineDash(K.d1); ctx.lineWidth = 15; ctx.strokeStyle = K.sombra; linhaCentral();
-    ctx.setLineDash(K.d2); ctx.lineWidth = K.larg2; ctx.strokeStyle = K.ouro; linhaCentral();
+    if (K.d2) { ctx.setLineDash(K.d2); ctx.lineWidth = K.larg2; ctx.strokeStyle = K.ouro; linhaCentral(); }
     ctx.setLineDash([]); ctx.lineCap = "round";
     pf = pi === pf ? pf - 1 : pi;
   }
@@ -108,8 +109,10 @@ function desenhar() {
     const tx = vis[k - 1].x - vis[k + 1].x, ty = vis[k - 1].y - vis[k + 1].y, l = Math.hypot(tx, ty) || 1, sd = (p.i / 6 | 0) % 2 ? 1 : -1;
     estrela4(p.x - ty / l * sd * 3.5, p.y + tx / l * sd * 3.5, 1.3 + 0.8 * Math.max(0, Math.sin(tempo * 3 + p.i)), K.ouro);
   }
+  if (K.pedra) corpoPedraBatalha(vis, liga);                                     // Pedra: runas nas costas, corpo endurecido ou rachado (js/desenho/pedra-na-batalha.js)
   const cauda = vis[vis.length - 1];
-  if (cauda && vis.length > 1 && cauda.rank === restantes - 1) {                 // ponta da cauda: nadadeira dourada
+  if (K.pedra) { if (cauda && vis.length > 3 && cauda.rank === restantes - 1) caudaPedra(cauda, vis[vis.length - 3]); }
+  else if (cauda && vis.length > 1 && cauda.rank === restantes - 1) {                 // ponta da cauda: nadadeira dourada
     const q = vis[vis.length - 2];
     ctx.save(); ctx.translate(cauda.x, cauda.y); ctx.rotate(Math.atan2(cauda.y - q.y, cauda.x - q.x));
     ctx.fillStyle = K.juba ? K.lilas : K.ouro; ctx.strokeStyle = K.contorno; ctx.lineWidth = 1.5;
@@ -140,6 +143,7 @@ function desenhar() {
     }
     desenharCabeca(h, angCab); jubaFlare = jf; jubaTam = jt;
   }
+  if (K.pedra && !fim) selosNaBatalha();
   const Mg = DRAGOES[dragaoSel].mergulho;
   if (Mg && !fim) {                                // Mergulho do Jade: marolas, corpo submerso, ofegante e a animação da Pincelada
     ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
@@ -180,7 +184,7 @@ function desenhar() {
   ctx.globalAlpha = 1;
   ctx.textAlign = "center"; ctx.strokeStyle = "#000"; ctx.fillStyle = "#fff";
   for (const p of vis) {                           // vida restante: cabeça, baús e uma parte a cada 7
-    if (!(p.cab || p.tipo !== "normal" || p.i % 7 === 0)) continue;
+    if (!(p.cab || p.tipo !== "normal" || p.i % 7 === 0) || selo.partes.includes(p)) continue;   // no selo, o arco já mostra a vida
     const bau = p.tipo !== "normal", txt = fmt(p.vida * fatorVida() * NUM), ty = p.y + (bau ? 17 : 4);
     ctx.font = `bold ${bau ? 12 : 11}px system-ui, sans-serif`; ctx.lineWidth = 3;
     ctx.strokeText(txt, p.x, ty); ctx.fillText(txt, p.x, ty);
@@ -324,6 +328,7 @@ function desenhar() {
     ctx.fillText(mer.est === 3 ? `dano ×${Mh.bonus} enquanto o dragão está ofegante` : mer.est === 1 ? (cargas > 0 ? "a " + habNome() + " interrompe o mergulho" : "prepare-se: ele vai sumir na água") : (cargas > 0 ? "a " + habNome() + " o faz emergir" : "ele avança rápido por baixo da água"), CX, 121);
     ctx.restore(); ctx.textAlign = "left";
   }
+  if (selo.est && !fim && !escolha) avisoDosSelos();      // Selos de Runa: contagem, corpo de pedra e abertura
   if (ondaTinta > 0) {                                   // onda de tinta da Pincelada
     const k = ondaTinta / 0.7;
     ctx.globalAlpha = 1 - k; ctx.strokeStyle = ehSol() ? "#ffd34a" : "#e8e2d0"; ctx.lineWidth = 14 * (1 - k) + 2;

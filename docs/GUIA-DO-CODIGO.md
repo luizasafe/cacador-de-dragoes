@@ -47,6 +47,7 @@ Ao criar um arquivo novo, inclua em dois lugares: `index.html` (tag `<script>`, 
 - `supremas-e-escolhas.js`: Formas Supremas e cartas de melhoria
 - `efeitos-das-armas.js`: efeitos de cada arma (veneno, gelo, mina, feixe...)
 - `armas-novas.js`: atualização das armas especiais
+- `selos-de-runa.js`: o poder do Dragão de Pedra (escolha dos selos, tempo e resultado)
 - `atualizar.js`: atualização da partida a cada quadro
 - `ajuda.js`: textos e janela de ajuda
 - `painel-de-dano.js`: medidor de FPS e painel de dano
@@ -54,6 +55,7 @@ Ao criar um arquivo novo, inclua em dois lugares: `index.html` (tag `<script>`, 
 ### `js/desenho/` — tudo que é desenhado na batalha
 
 - `armas-novas.js`: desenho das armas especiais
+- `pedra-na-batalha.js`: corpo, selos, avisos e cenário do Dragão de Pedra
 - `cenarios.js`: cenários de batalha
 - `atmosfera.js`: tema e atmosfera de batalha de cada dragão
 - `batalha.js`: desenhar(): o quadro da partida

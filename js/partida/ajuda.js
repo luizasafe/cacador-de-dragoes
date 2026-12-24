@@ -26,7 +26,7 @@ const AJUDA = [
     "O jogo pausa para você escolher, e não dá para sair sem escolher uma carta."] },
   { titulo: "Progressão", itens: [
     "No fim de cada partida você ganha XP igual à pontuação, e o XP faz o seu nível subir. Cada dragão e cada dificuldade têm o seu nível e os seus recordes.",
-    "Dificuldades: no Dragão de Fogo, a Aguada está liberada desde o início, a Sumi abre no nível 5 da conta e o Nanquim abre depois de você vencer uma partida na Sumi. O Jade e o Celestial têm progressão própria: ao acordar, só a Aguada abre; vencer o dragão na Aguada libera a Sumi, e vencê-lo na Sumi libera o Nanquim.",
+    "Dificuldades: no Dragão de Fogo, a Aguada está liberada desde o início, a Sumi abre no nível 5 da conta e o Nanquim abre depois de você vencer uma partida na Sumi. O Jade, o Celestial e o de Pedra têm progressão própria: ao acordar, só a Aguada abre; vencer o dragão na Aguada libera a Sumi, e vencê-lo na Sumi libera o Nanquim.",
     "Algumas cartas começam bloqueadas (cadeado no Arsenal) e são liberadas ao chegar no nível indicado. Para isso vale o nível da conta, a soma do XP de todos os modos.",
     "No fim de cada partida você ganha um baú com cópias das cartas do seu deck (e da sua arma inicial). Juntando cópias, a carta sobe de nível: mais dano e mais cadência, sem limite.",
     "O Perfil mostra a barra do próximo nível e deixa exportar e importar o progresso."] },
@@ -34,6 +34,7 @@ const AJUDA = [
     "De tempos em tempos ele recua e depois dispara num sprint. Aparece um aviso antes. Nos primeiros 90 segundos os sprints são mais espaçados.",
     "O Dragão Celestial é mais resistente (vida ×4; o Jade é ×2), às vezes dá um segundo sprint e usa o Rugido Celestial: a juba se abre, uma onda dissipa seus tiros e ele avança. Depois do rugido ele fica exausto e leva mais dano. A habilidade do herói interrompe o rugido. Nele, as dificuldades abrem uma de cada vez: a Sumi depois de vencê-lo na Aguada e o Nanquim depois de vencê-lo na Sumi.",
     "O Dragão de Jade não faz o sprint comum: o ataque dele é o Mergulho. Ele recua, marolas aparecem no corpo e ele afunda no lago por uns 3 segundos. Submerso, seus tiros passam direto e ele avança rápido, como num sprint. Ao emergir fica ofegante e leva mais dano. A habilidade do herói interrompe o mergulho e o faz emergir na hora. No Nanquim o Mergulho vem um pouco mais seguido.",
+    "O Dragão de Pedra (vida ×5) também não faz o sprint: ele para e acende os Selos de Runa. Mire nas partes marcadas e quebre todas antes do tempo acabar: o corpo racha e leva mais dano. Se sobrar algum selo, ele vira pedra, quase não sente os tiros e avança. Cada selo quebrado encurta esse tempo. A habilidade do herói racha o dragão na hora.",
     "A vida das partes cresce com o tempo e a cada parte destruída. O “Vida ×” no topo mostra o quanto.",
     "O número branco em cima de uma parte é a vida que falta nela."] },
   { titulo: "Botões", itens: [

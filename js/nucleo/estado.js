@@ -17,6 +17,7 @@ const BOTAO_DANO = { x: 248, get y() { return BARRA.y - 14; }, w: 58, h: 28 };  
 let supremas = [], seletor = null, slotsDados = 0, partidaEst = { crit: 0, suprema: 0, pincel: 0, vel: 99 }, estatSomada = false, checkConqT = 0;   // partidaEst = contadores desta partida (conquistas); estatSomada = já foram somados ao perfil no fim   // Formas Supremas atuais (nomes das armas), tela de escolha "qual sai" e quantos espaços extras já foram anunciados
 let mer = { est: 0, t: 0, prox: 30, sub: 0, rompe: 0, hx: 0, hy: 0 };   // Mergulho do Jade (est: 0 nada, 1 marolas/aviso, 2 submerso, 3 ofegante; sub = 0..1 quanto está debaixo da água; rompe = tempo da animação da Pincelada)
 let rug = { est: 0, t: 0, prox: 30, hx: 0, hy: 0, raio: 0 }, duplaFeita = false, prepAtual = SPRINT.prep;   // Rugido Celestial do Branco (est: 0 nada, 1 anúncio, 2 onda, 3 vulnerável) e sprint duplo
+let selo = novoSelo();   // Selos de Runa do Dragão de Pedra (js/partida/selos-de-runa.js)
 const sprDe = () => Object.assign({}, SPRINT, DRAGOES[dragaoSel].sprint || {});   // sprint do dragão atual: o padrão, com os ajustes próprios dele
 const _t = [65,115,97,102,101,32,76,117,105,122,32,82,97,109,97,108,104,111,32,84,101,105,120,101,105,114,97,124,67,97,99,97,100,111,114,32,100,101,32,68,114,97,103,97,111,124,50,48,50,54,45,49,50,45,48,55], _e = [3834252454, 1503962976];
 const _f = (a, h) => { for (let i = 0; i < a.length; i++) { h ^= a[i]; h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
@@ -26,7 +27,7 @@ let _ok = _v();
 let inf = false, proxI = 0, pontBase = 0;                        // inf = esta partida é infinita (guardado no começo da partida); proxI = número da próxima parte nova do rabo
 function reiniciar() {
   _ok = _v(); inf = infinito; proxI = N_PARTES; pontBase = 0;
-  montarCaminho(DRAGOES[dragaoSel].rota);
+  montarCaminho(DRAGOES[dragaoSel].rota); selo = novoSelo();
   balas = []; premios = []; efeitos = []; fila = []; escolha = null; minas = []; buracos = []; nuvens = []; ondasChoque = []; fenixes = []; pinceladas = []; lentoT = 0; contTiros = {}; retardos = []; danoArmas = {}; danoEfeitos = {}; danoAberto = null;
   cabeca = CAB_INI; mira = miraAlvo = -Math.PI / 2;
   meus = [indiceArma(armaDoHeroi(HEROIS[heroiSel]))]; armaSel = meus[0]; partidaEst = { crit: 0, suprema: 0, pincel: 0, vel: 99 }; estatSomada = false; supremas = []; seletor = null; slotsDados = 0;   // armas que você já pegou; começa com a arma inicial escolhida para o herói
