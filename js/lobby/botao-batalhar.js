@@ -31,7 +31,7 @@ function desenharBotaoBatalha(trancado) {          // botão BATALHAR: um design
   }
   ctx.save();
   if (tema === "pedra") {
-    // ===== PEDRA: LAJE — bloco lascado com veios de âmbar. Enquanto a batalha dele não existe, fica apagada e avisa =====
+    // ===== PEDRA: LAJE — bloco lascado com veios de luz azul. Enquanto a batalha dele não existe, fica apagada e avisa =====
     const pronto = batalhaPronta() && !trancado, laje = [[X + 6, Y + 8], [X + 40, Y + 2], [X + L - 52, Y + 4], [X + L - 8, Y], [X + L, Y + 30], [X + L - 6, Y + A - 6], [X + L - 60, Y + A], [X + 48, Y + A - 3], [X + 4, Y + A], [X - 2, Y + 38]];
     poligono(laje); ctx.strokeStyle = "#121116"; ctx.lineWidth = 6; ctx.lineJoin = "round"; ctx.stroke();
     const g = ctx.createLinearGradient(0, Y, 0, Y + A); g.addColorStop(0, pronto ? "#8b8a8c" : "#56565c"); g.addColorStop(0.5, pronto ? "#5d5d64" : "#3b3b42"); g.addColorStop(1, "#26262c"); ctx.fillStyle = g; ctx.fill();

@@ -1,8 +1,9 @@
 ## 1.95.0 — 2026-12-24
 
 ### Alterado
-- Dragão de Pedra no lobby mais parecido com os outros: usa o mesmo corpo deles, com cores de pedra. Saíram as placas, o musgo, as rachaduras e o platô do fundo; ficaram três grupos de cristais, a luz que percorre o corpo e O Despertar da Montanha, mais suave.
-- Rosto próprio, com olhos grandes que piscam e chifres curvos, patinhas redondas, seixos que acendem com a luz do núcleo e cauda de cristal.
+- Dragão de Pedra redesenhado no lobby como um guardião antigo, estátua de templo: usa o mesmo corpo dos outros dragões, em pedra clara. Saíram as placas, o musgo, os cristais de âmbar e o platô do fundo.
+- Marca própria: runas nas costas que acendem uma a uma e um anel de runas em volta da cabeça, que se abre no despertar. Rosto de leão de templo, com olhos de luz sem pupila.
+- Fundo de colunas de templo e símbolo novo no carrossel.
 
 ---
 

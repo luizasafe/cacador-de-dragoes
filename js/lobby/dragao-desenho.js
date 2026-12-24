@@ -93,7 +93,7 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
     }
     pedaco(a, b);
   }
-  if (K.pedra) detalhesPedra(P, TG);                // Pedra: o núcleo de luz e os cristais do dorso (js/lobby/dragao-pedra.js)
+  if (K.pedra) detalhesPedra(P, TG);                // Pedra: as runas das costas (js/lobby/dragao-pedra.js)
   if (K.juba) for (let i = 14; i < n - 14; i += 28) {   // Celestial: estrelas piscando pelo corpo (por cima da pele), alternando os lados
     const p = P[i], [ux, uy] = TG[i], sd = (i / 28 | 0) % 2 ? 1 : -1;
     estrela4(p.x - uy * sd * 3.5, p.y + ux * sd * 3.5, 1.3 + 0.8 * Math.max(0, Math.sin(T * 3 + i)), K.ouro);
@@ -124,7 +124,7 @@ function desenharDragaoLobby() {                   // o dragão escolhido, passe
     for (let k = 0; k < (dorme ? 0 : 7); k++) {
       const c = T / 1.7 + k / 7, t = c - Math.floor(c), s = Math.sin(Math.floor(c) * 12.9898 + k * 78.233) * 43758.5453, r = s - Math.floor(s) - 0.5;   // r: número "aleatório" fixo de cada baforada
       const x = bx + Math.cos(hAng) * t * 28 - Math.sin(hAng) * r * t * 22, y = by + Math.sin(hAng) * t * 28 + Math.cos(hAng) * r * t * 22 - t * 16;
-      ctx.globalAlpha = 0.75 * (1 - t); ctx.fillStyle = fogo ? (t < 0.45 ? "#ffc15a" : "#ff6a2a") : K.pedra ? (t < 0.45 ? "#8d867c" : "#5c5750") : K.juba ? (t < 0.45 ? "#ffffff" : "#a9d8ff") : (t < 0.45 ? "#d4fff0" : "#5fe0b0");
+      ctx.globalAlpha = 0.75 * (1 - t); ctx.fillStyle = fogo ? (t < 0.45 ? "#ffc15a" : "#ff6a2a") : K.pedra ? (t < 0.45 ? "#c9ccc4" : "#7d8a90") : K.juba ? (t < 0.45 ? "#ffffff" : "#a9d8ff") : (t < 0.45 ? "#d4fff0" : "#5fe0b0");
       ctx.beginPath(); ctx.arc(x, y, (fogo ? 1.4 : 1.2) + 2 * t, 0, 7); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }

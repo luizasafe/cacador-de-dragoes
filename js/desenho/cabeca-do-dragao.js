@@ -67,7 +67,7 @@ function jubaRosto(K) {                            // sobrancelhas grossas, nari
 function desenharCabeca(h, ang) {                  // crânio, focinho, presas, chifres (ou galhada), olhos e bigodes (tudo desenhado "de lado", depois girado)
   const K = DRAGOES[dragaoSel].cores;
   ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(ang);
-  if (K.pedra) { cabecaPedra(K, ang); ctx.restore(); return; }   // rosto próprio, em js/lobby/dragao-pedra.js
+  if (K.pedra) { cabecaPedra(K); ctx.restore(); return; }   // rosto próprio, em js/lobby/dragao-pedra.js
   ctx.strokeStyle = K.ouro; ctx.lineWidth = 1.6; ctx.lineCap = "round";
   if (K.juba) { jubaCabeca(K); } else if (K.galhada) {                                 // Dragão de Jade: galhos ramificados e dois bigodes curtos
     ctx.lineWidth = 2.6;

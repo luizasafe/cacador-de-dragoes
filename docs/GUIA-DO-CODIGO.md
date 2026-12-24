@@ -71,7 +71,7 @@ Ao criar um arquivo novo, inclua em dois lugares: `index.html` (tag `<script>`, 
 - `navegacao.js`: barra de baixo
 - `dragao-movimento.js`: como cada dragão se move no lobby
 - `dragao-desenho.js`: desenho do dragão no lobby
-- `dragao-pedra.js`: o que é só do Dragão de Pedra no lobby (ronda, rosto, patas, cristais, luz do núcleo e fundo); a batalha dele ainda não existe (`emConstrucao` em `dragoes.js`)
+- `dragao-pedra.js`: o que é só do Dragão de Pedra no lobby (ronda, runas, anel, rosto, patas e fundo); a batalha dele ainda não existe (`emConstrucao` em `dragoes.js`)
 - `clima.js`: clima e partículas do lobby
 - `janela-novidades.js`: janela de Novidades
 - `janela-dificuldade.js`: janela de Dificuldade

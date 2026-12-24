@@ -6,7 +6,8 @@ const SIMBOLOS_DRAGAO = {
   jade() { ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill(); ctx.fillStyle = "#f4fff9"; ctx.beginPath(); ctx.arc(-2.5, -2.5, 2, 0, 7); ctx.fill(); },
   branco() { ctx.beginPath(); ctx.moveTo(0, -10); ctx.quadraticCurveTo(1.5, -1.5, 10, 0); ctx.quadraticCurveTo(1.5, 1.5, 0, 10);
     ctx.quadraticCurveTo(-1.5, 1.5, -10, 0); ctx.quadraticCurveTo(-1.5, -1.5, 0, -10); ctx.fill(); },
-  pedra() { ctx.beginPath(); ctx.moveTo(-10, 8); ctx.lineTo(-4, -4); ctx.lineTo(-1.5, 0); ctx.lineTo(2.5, -9); ctx.lineTo(10, 8); ctx.closePath(); ctx.fill(); }
+  pedra() { ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(10, 0); ctx.lineTo(0, 10); ctx.lineTo(-10, 0); ctx.closePath(); ctx.moveTo(0, -5); ctx.lineTo(-5, 0); ctx.lineTo(0, 5); ctx.lineTo(5, 0); ctx.closePath(); ctx.fill();   // losango de runa, vazado
+    ctx.beginPath(); ctx.arc(0, 0, 1.8, 0, 7); ctx.fill(); }
 };
 let carDe = dragaoSel, carPara = dragaoSel, carT0 = 0;   // animação do carrossel: de qual posição, para qual, e quando começou
 function posCarrossel() {                                // posição atual (com fração durante os 200 ms do deslizamento)
