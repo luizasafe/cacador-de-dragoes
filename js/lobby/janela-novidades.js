@@ -13,7 +13,7 @@ const temNovidade = () => versaoVista !== null && versaoVista !== VERSAO;
 let novidadesAbertas = temNovidade(), rolagemNov = 0, maxRolagemNov = 0, arrastoNov = null, velNov = 0;   // arrastoNov = { y do dedo, rolagem no começo do arrasto }
 const rolarNovidades = v => { rolagemNov = Math.max(0, Math.min(maxRolagemNov, v)); };
 function desenharNovidades() {                      // todas as versões numa lista só, da mais nova para a mais antiga
-  ctx.fillStyle = "rgba(8,6,5,.82)"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(8,6,5,.82)"; pintarTudo();
   ctx.fillStyle = "#211b16"; ctx.fillRect(25, 90, 310, 475); ctx.strokeStyle = "#e8b23a"; ctx.lineWidth = 2; ctx.strokeRect(25, 90, 310, 475);
   textoCentral("NOVIDADES", CX, 128, "bold 22px system-ui, sans-serif", "#e8b23a");
   ctx.save(); ctx.beginPath(); ctx.rect(27, LISTA_NOV.y, 306, LISTA_NOV.h); ctx.clip();

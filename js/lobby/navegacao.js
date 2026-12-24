@@ -12,13 +12,13 @@ const ICONES_ABA = {
     ctx.moveTo(-8, 9); ctx.bezierCurveTo(-8, 0, 8, 0, 8, 9); }                               // ombros
 };
 function desenharNavegacao() {
-  ctx.fillStyle = "rgba(10,8,7,.62)"; ctx.fillRect(-20, 578, W + 40, 62 + 40);   // escuro translúcido: deixa passar um pouco do cenário; sangria lateral e embaixo
+  ctx.fillStyle = "rgba(10,8,7,.62)"; ctx.fillRect(-20, 578, W + 40, 62 + foraBase + 40);   // escuro translúcido: deixa passar um pouco do cenário; sangria lateral e embaixo
   ctx.fillStyle = "rgba(242,227,198,.12)"; ctx.fillRect(-20, 578, W + 40, 1);    // fio claro separando a barra da tela
   const larg = W / ABAS.length;                     // 4 abas: 360 / 4 = 90 de largura cada
   const atual = menuArmas ? "arsenal" : menuHerois ? "herois" : menuPerfil ? "perfil" : "inicio";
   ABAS.forEach((aba, i) => {
     const x = i * larg, cx = x + larg / 2, ativa = aba.id === atual;
-    const apertada = toqueAtual !== null && dentroDe(toqueAtual, { x, y: 578, w: larg, h: 62 });   // resposta ao toque que não depende de movimento
+    const apertada = toqueAtual !== null && dentroDe(toqueAtual, { x, y: 578, w: larg, h: 62 + foraBase });   // resposta ao toque que não depende de movimento
     popSeMudou("nav" + i, ativa);
     pressao("nav" + i, x, 578, larg, 62, !reduzirMov);     // com "reduzir movimento", o botão não encolhe
     ctx.save(); ctx.translate(cx, 599);

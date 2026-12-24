@@ -1,6 +1,7 @@
 // Caçador de Dragão · texto da aba Novidades (a versão mais nova vai no começo)
 // Aba "Novidades" do lobby: a cada versão nova, acrescente um bloco NO COMEÇO da lista.
 const NOVIDADES = [
+  { versao: "1.96.0", itens: ["TELA CHEIA: o cenário agora vai de ponta a ponta nos celulares altos, no lobby e na batalha, sem faixas vazias em cima e embaixo.","Os botões continuam no mesmo lugar e a batalha é a mesma: caminho do dragão, dificuldade e recordes não mudam."] },
   { versao: "1.95.0", itens: ["O Dragão de Pedra virou um GUARDIÃO ANTIGO: uma estátua de templo que acordou, com o corpo fino e arredondado dos outros dragões.","As runas nas costas acendem uma a uma, da cauda até a cabeça. Quando todas brilham, o anel de runas em volta dele se abre.","A batalha contra ele ainda está em construção."] },
   { versao: "1.94.0", itens: ["DRAGÃO DE PEDRA no lobby: um dragão novo, com carapaça de placas de pedra, musgo e cristais de âmbar no dorso. Deslize o carrossel até o último símbolo para vê-lo.","O Despertar da Montanha: de tempos em tempos ele para, o coração mineral acende e percorre o corpo, e as placas se abrem.","A batalha contra ele ainda está em construção."] },
   { versao: "1.93.5", itens: ["Corrigido: o jogo podia ficar pequeno no meio da tela, com espaço vazio em volta, depois de girar o celular. Agora ele volta sozinho ao tamanho certo."] },

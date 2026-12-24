@@ -2,7 +2,7 @@
 
 // ===== 5. CONTROLE =====
 // Modos de mira (engrenagem no canto): "dedo" mira para onde o dedo está; "joystick" usa o ponto do toque como centro.
-const posToque = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / escala, y: (e.clientY - r.top) / escala }; };
+const posToque = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / escala, y: (e.clientY - r.top) / escala - foraTopo }; };
 const VELS = [1, 2, 3, 5, 7];   // multiplicadores de velocidade do dragão (botão abaixo da engrenagem)
 const SCORE_MAX_1X = N_PARTES * 100 + 500; // partes destruídas + bônus por vitória, sem pontuação excedente
 let tela = "lobby", menuArmas = false, menuPerfil = false, menuHerois = false, cartaDetalhe = null, creditosAbertos = false, instalarAberto = false;

@@ -1,3 +1,20 @@
+## 1.96.0 — 2026-12-24
+
+### Alterado
+- Em telas mais altas que 9:16, o cenário preenche a tela inteira, no lobby e na batalha. Antes sobravam faixas vazias em cima e embaixo.
+- A área do jogo continua sendo 360x640, no meio da área segura do aparelho: toques, caminho do dragão, alcance dos tiros, dificuldade e recordes não mudam. O que fica fora dela é só desenho.
+
+### Arquivos
+- `js/nucleo/tela.js`: o canvas ocupa a altura toda; `foraTopo` e `foraBase` medem a sobra; `matrizBase`, `pintarTudo` e `molduraTela` são os ajudantes de desenho.
+- `js/desenho/cenarios.js` e `js/desenho/atmosfera.js`: cenários de batalha com sobra em cima e embaixo.
+- `js/animacao/transicoes.js`: fotos das transições na altura nova. Fundos, véus e barra de baixo do lobby estendidos.
+- `index.html` e `css/estilo.css`: `#tela` guarda o canvas; `#box` só mede a área segura.
+
+### Pendente
+- Validar em iPhone real.
+
+---
+
 ## 1.95.0 — 2026-12-24
 
 ### Alterado

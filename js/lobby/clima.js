@@ -9,7 +9,7 @@ function brilhoRedondo(x, y, r, cor, alfa) {        // mancha de luz que some na
 function desenharClimaBranco() {                   // lobby do Dragão Celestial: céu estrelado com Via Láctea, nebulosas, constelações, estrela cadente, planeta de anel dourado, ilhas flutuantes e um mar de nuvens estelares; o rugido acende tudo
   const T = tempo, CHAO = 578, sf = sorteioFixo, D = dragLobby && dragLobby.id === "branco" ? dragLobby : null, F = D ? D.juba : 0;
   const g = ctx.createLinearGradient(0, 0, 0, CHAO); [[0, "#04030d"], [0.4, "#110c33"], [0.75, "#2d1a58"], [1, "#6b3f84"]].forEach(([p, c]) => g.addColorStop(p, c));
-  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+  ctx.fillStyle = g; pintarTudo();
   ctx.save();
   ctx.save(); ctx.translate(CX, 200); ctx.rotate(-0.5); ctx.globalCompositeOperation = "lighter";   // Via Láctea: faixa de luz com poeira de estrelas
   for (let k = 0; k < 5; k++) { ctx.save(); ctx.translate((k - 2) * 110, Math.sin(k * 1.7) * 14); ctx.scale(1, 0.22); brilhoRedondo(0, 0, 150, k % 2 ? "190,150,255" : "150,170,255", 0.1 + 0.03 * Math.sin(T * 0.4 + k)); ctx.restore(); }
@@ -17,7 +17,7 @@ function desenharClimaBranco() {                   // lobby do Dragão Celestial
   for (let k = 0; k < 90; k++) { ctx.globalAlpha = 0.15 + 0.5 * sf(k + 950) * (0.6 + 0.4 * Math.sin(T * (0.7 + sf(k)) + k)); ctx.fillRect((sf(k + 700) - 0.5) * 620, (sf(k + 800) + sf(k + 900) - 1) * 34, 1.1, 1.1); }
   ctx.restore();
   for (let k = 0; k < 52; k++) {                    // estrelas que piscam (algumas douradas, algumas com brilho em cruz)
-    const tw = Math.max(0, Math.sin(T * (0.8 + sf(k + 5)) + k * 1.9)), x = W * sf(k + 1), y = 340 * Math.pow(sf(k + 61), 1.3);
+    const tw = Math.max(0, Math.sin(T * (0.8 + sf(k + 5)) + k * 1.9)), x = W * sf(k + 1), y = (340 + foraTopo) * Math.pow(sf(k + 61), 1.3) - foraTopo;
     ctx.globalAlpha = (0.25 + 0.6 * tw) * (1 - sf(k + 61) * 0.5); ctx.fillStyle = ctx.strokeStyle = k % 5 === 0 ? "#ffe3a0" : "#f2eeff";
     ctx.beginPath(); ctx.arc(x, y, 0.6 + 0.9 * sf(k + 9), 0, 7); ctx.fill();
     if (k % 9 === 0) { const r = 2.5 + 3.5 * tw; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.moveTo(x, y - r); ctx.lineTo(x, y + r); ctx.stroke(); }
@@ -82,7 +82,7 @@ function desenharClimaBranco() {                   // lobby do Dragão Celestial
   if (o) { brilhoRedondo(o.x, o.y, 90 + o.r * 0.3, "255,232,180", 0.16 * o.f); for (const [m, al] of [[1, 0.5], [0.78, 0.26]]) { ctx.lineWidth = m === 1 ? 3 : 2; ctx.strokeStyle = `rgba(255,236,185,${al * o.f})`; ctx.beginPath(); ctx.arc(o.x, o.y, o.r * m, 0, 7); ctx.stroke(); } }
   ctx.globalCompositeOperation = "source-over";
   for (let k = 0; k < 40; k++) {                    // poeira de estrelas que sobe das nuvens (alguns grãos brilham em cruz)
-    const a = sf(k + 311), b = sf(k + 411), c = sf(k + 511), x = ((a * W + Math.sin(T * 0.5 + k) * 14) % W + W) % W, y = CHAO + 10 - ((T * (6 + 12 * c) + b * 900) % (CHAO + 20));
+    const a = sf(k + 311), b = sf(k + 411), c = sf(k + 511), x = ((a * W + Math.sin(T * 0.5 + k) * 14) % W + W) % W, y = CHAO + 10 - ((T * (6 + 12 * c) + b * 900) % (CHAO + 20 + foraTopo));
     ctx.globalAlpha = (0.3 + 0.5 * c) * (0.6 + 0.4 * Math.sin(T * 2 + k * 3)); ctx.fillStyle = ctx.strokeStyle = k % 3 === 0 ? "#ffe3a0" : k % 3 === 1 ? "#f2eaff" : "#c9b4ff";
     if (k % 6 === 0) { ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y); ctx.moveTo(x, y - 3); ctx.lineTo(x, y + 3); ctx.stroke(); }
     else { ctx.beginPath(); ctx.arc(x, y, 0.8 + 1.2 * b, 0, 7); ctx.fill(); }
@@ -95,7 +95,7 @@ function desenharClimaLobby() {
   const T = tempo, fogo = DRAGOES[dragaoSel].id === "fogo", CHAO = 578;   // CHAO = topo das abas
   const g = ctx.createLinearGradient(0, 0, 0, CHAO);
   (fogo ? ["#120c0b", "#1d100c", "#45170b"] : ["#0a1110", "#0c1c17", "#10382a"]).forEach((c, i) => g.addColorStop(i / 2, c));
-  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);   // sangria de 20 px: cobre a tela inteira mesmo com o tremor
+  ctx.fillStyle = g; pintarTudo();   // sangria de 20 px: cobre a tela inteira mesmo com o tremor
   ctx.save();
   if (fogo) {                                       // calor subindo do chão e brasas que sobem balançando
     ctx.globalCompositeOperation = "lighter";
