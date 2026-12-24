@@ -61,7 +61,7 @@ function desenharLobby() {
     desenharCadeado(CX, 172, 1.2, "#e8b23a");
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 4;   // o aviso fica ACIMA do dragão (entre o cadeado e o topo da espiral), sem cobrir o corpo dele; a sombra mantém a leitura sobre o fundo
     textoCentral("ADORMECIDO", CX, 203, "bold 12px system-ui, sans-serif", "#f2e3c6");
-    textoCentral(DRAGOES[dragaoSel].id === "branco" ? "Derrote o Dragão de Jade no Nanquim para acordá-lo" : "Derrote o Dragão de Fogo no Nanquim para acordá-lo", CX, 216, "bold 9px system-ui, sans-serif", "#cbbfa9");
+    textoCentral("Derrote o " + ({ branco: "Dragão de Jade", pedra: "Dragão Celestial" }[DRAGOES[dragaoSel].id] || "Dragão de Fogo") + " no Nanquim para acordá-lo", CX, 216, "bold 9px system-ui, sans-serif", "#cbbfa9");
     ctx.restore();
   }
   ctx.save(); ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 4;

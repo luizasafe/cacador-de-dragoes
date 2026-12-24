@@ -86,10 +86,11 @@ function quicar(b) {
   if ((b.y < m && b.vy < 0) || (b.y > H - m && b.vy > 0)) { b.vy = -b.vy; bateu = true; }
   if (bateu) { b.acertou.clear(); if (b.furos0 !== undefined && evo(b.arma, "renova") > 0) b.furos = b.furos0; faisca(b.x, b.y, "#ffd35a", 6, 110, 0.3, 1.6); }   // Traço Eterno (Suprema): a cada rebatida recupera os furos e corta tudo de novo
 }
-function bonusVuln() { return rug.est === 3 ? DRAGOES[dragaoSel].rugido.bonus : mer.est === 3 ? DRAGOES[dragaoSel].mergulho.bonus : 1; }   // dano extra enquanto o dragão está exausto (Rugido) ou ofegante (Mergulho)
+function bonusVuln() { return rug.est === 3 ? DRAGOES[dragaoSel].rugido.bonus : mer.est === 3 ? DRAGOES[dragaoSel].mergulho.bonus : selo.est === 3 ? DRAGOES[dragaoSel].selos.bonus : 1; }   // dano extra enquanto o dragão está exausto (Rugido), ofegante (Mergulho) ou rachado (Selos de Runa)
 function ferir(p, d, crit, modo, arma, rotulo) {   // rotulo (opcional) = nome do efeito no painel de dano (sem ele vem do modo; sem modo é "direto")
     // modo (opcional) = dano contínuo/em área: sem som e com número colorido (veja COR_DOT na seção 6B)
   if (mer.est === 2) { if (!modo && Math.random() < 0.35) faisca(p.x, p.y, "#9fe8ef", 2, 50, 0.3, 1.6); return; }   // Mergulho: submerso, nada o atinge
+  if (selo.est === 2) { d *= DRAGOES[dragaoSel].selos.defesa; if (!modo && Math.random() < 0.5) faisca(p.x, p.y, "#d8d3c1", 2, 110, 0.3, 1.5); }   // Dragão de Pedra endurecido: pouco dano passa, e saltam lascas
   if (!modo) som(crit ? "critico" : "acerto");
   p.flash = modo ? 0.05 : 0.1; maiorDano = Math.max(maiorDano, d * NUM);   // a parte pisca ao ser atingida
   if (textos.length < 40 && (!modo || (textos.length < 26 && Math.random() < 0.4))) textos.push({ x: p.x + (Math.random() - 0.5) * 12, y: p.y - 8, txt: fmt(d * NUM), t: crit ? 0.95 : 0.7, grande: d * NUM >= 500, crit, cor: modo ? COR_DOT[modo] : undefined });   // número de dano que sobe e some

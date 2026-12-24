@@ -1,4 +1,4 @@
-// Caçador de Dragão · Dragão de Pedra no lobby: um guardião antigo, estátua de templo que acordou
+// Caçador de Dragão · desenho do Dragão de Pedra (lobby e batalha): um guardião antigo, estátua de templo que acordou
 // O corpo é o mesmo dos outros dragões (dragao-desenho.js), com cores de pedra clara. Aqui fica só o que é dele: a ronda lenta, as runas que acendem uma
 // a uma, o anel de runas em volta da cabeça, o rosto, as patas, a cauda e o templo do fundo.
 
@@ -35,7 +35,9 @@ function moverPedra(D, h, dt) {
   D.passo += dt * D.vel; if (!reduzirMov) D.giro += dt * (0.22 + 0.9 * D.reage);
   D.a = avancarNaRondaPedra(D.a, PEDRA_ANDA.vel * D.vel * dt) % (2 * Math.PI); Object.assign(h, pontoDaRondaPedra(D.a));
 }
+const estadoPedra = () => tela === "jogo" ? selo : dragLobby;   // quem manda no brilho das runas e no anel: os Selos (batalha) ou o despertar (lobby)
 function luzDaRuna(u) {                             // quanto a runa do lugar u está acesa (0 = cauda, 1 = cabeça)
+  if (tela === "jogo") return luzRunaBatalha(u);
   const D = dragLobby, v = D.relogio / DESPERTAR_PEDRA[D.fase] * 1.1;
   if (reduzirMov) return 0.6;
   return D.fase === "repouso" ? 0 : D.fase === "acende" ? suave((v - u) / 0.06) : D.fase === "apaga" ? 1 - suave((v - u) / 0.1) : 1;
@@ -81,7 +83,7 @@ function anelPedra(D) {                             // anel de runas: gira devag
   ctx.restore();
 }
 function cabecaPedra(K) {                           // leão de templo: cachos em espiral, sobrancelhas de pedra e olhos de luz, sem pupila
-  const T = tempo, D = dragLobby, F = D.reage, luz = 0.45 + 0.55 * Math.max(F, luzDaRuna(1)), u = (T % 4.3) / 0.22, aberto = Math.max(0.08, 1 - (u < 1 ? Math.sin(Math.PI * u) : 0));   // pisca a cada 4,3 s
+  const T = tempo, D = estadoPedra(), F = D.reage, luz = 0.45 + 0.55 * Math.max(F, luzDaRuna(1)), u = (T % 4.3) / 0.22, aberto = Math.max(0.08, 1 - (u < 1 ? Math.sin(Math.PI * u) : 0));   // pisca a cada 4,3 s
   const oval = (x, y, a, b, cor, larg) => { ctx.beginPath(); ctx.ellipse(x, y, a, b, 0, 0, 7); ctx.fillStyle = cor; ctx.fill(); if (larg) { ctx.strokeStyle = K.contorno; ctx.lineWidth = larg; ctx.stroke(); } };
   ctx.lineCap = "round"; ctx.lineJoin = "round"; anelPedra(D);
   for (const [x, y, r] of [[-6, 14, 5], [-13, 10, 5.6], [-17, 3.6, 5.6]]) for (const s of [-1, 1]) caracolPedra(x, y * s, r * (1 + 0.05 * F), s * (1 + 0.12 * Math.sin(T * 1.4)), K);

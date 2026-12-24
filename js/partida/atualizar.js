@@ -15,7 +15,7 @@ function atualizar(dt) {
   const S = sprDe(), calma = () => apInt() * (S.calmo[0] + Math.random() * (S.calmo[1] - S.calmo[0])) * (1 + S.inicio.extra * Math.max(0, 1 - tempo / SPRINT.inicio.duracao));   // calmaria mais longa no início, encurtando até o normal
   if (fase !== 2 && ciclo <= 0) {
     fase = (fase + 1) % 3;
-    if (fase === 1 && (DRAGOES[dragaoSel].mergulho || compVisivel * S.frac < 20)) fase = 0;   // o Jade não faz o sprint comum: o Mergulho é o ataque dele                 // dragão curto demais na tela: sem sprint desta vez
+    if (fase === 1 && (DRAGOES[dragaoSel].mergulho || DRAGOES[dragaoSel].selos || compVisivel * S.frac < 20)) fase = 0;   // o Jade e o de Pedra não fazem o sprint comum: o Mergulho e os Selos são os ataques deles                 // dragão curto demais na tela: sem sprint desta vez
     if (fase === 1) som("aviso");
     else if (fase === 2) {                                                       // o sprint avança no máximo uma fração do comprimento que aparece na tela
       som("furia"); tremor = Math.max(tremor, 5);
@@ -56,8 +56,9 @@ function atualizar(dt) {
       else if (mer.est === 3) { if (mer.t > 0 && Math.random() < dt * 14) { const q = partes.find(o => o.viva && o.rank === Math.floor(Math.random() * Math.min(restantes, 30))); if (q) faisca(q.x, q.y, "#bff5ff", 1, 30, 0.7, 1.8); } if (mer.t <= 0) { mer.est = 0; mer.prox = Math.max(M.minimo, (M.intervalo[0] + Math.random() * (M.intervalo[1] - M.intervalo[0])) * (D().id === "dificil" ? M.nanquim : 1) * (1 + S.inicio.extra * Math.max(0, 1 - tempo / SPRINT.inicio.duracao)) * apInt()); ciclo = Math.max(ciclo, 3); } }   // pingando água; ao acabar, recomeça a contar (no Nanquim com um intervalo um pouco menor)
     }
   }
-  const rv = M ? (mer.est === 1 ? -0.5 : mer.est === 2 ? 1 + (M.vel - 1) * D().sprint * apSprint() : mer.est === 3 ? 0.15 : null) : !R ? null : rug.est === 1 ? -0.5 : rug.est === 2 ? 1 + R.avanco * D().sprint * apSprint() : rug.est === 3 ? 0.12 : null;   // recua ao inspirar, avança com o rugido, quase para quando vulnerável
-  const alvoVel = (congelado > 0 ? 0 : rv !== null ? rv : [(S.base !== undefined ? S.base : 0.8) + (S.amp !== undefined ? S.amp : 0.25) * Math.sin(tempo * 1.3) + (S.amp2 || 0) * Math.sin(tempo * 0.43), -0.6, 1 + (S.mult - 1) * D().sprint * apSprint()][fase]) * (lentoT > 0 && fase !== 1 && rug.est !== 1 && mer.est !== 1 ? 0.5 : 1);   // Lança de Gelo: metade da velocidade enquanto durar a lentidão   // na calmaria a velocidade "respira"
+  const Z = DRAGOES[dragaoSel].selos; if (Z) atualizarSelos(Z, dt);               // Selos de Runa do Dragão de Pedra
+  const rv = Z ? velDosSelos(Z) : M ? (mer.est === 1 ? -0.5 : mer.est === 2 ? 1 + (M.vel - 1) * D().sprint * apSprint() : mer.est === 3 ? 0.15 : null) : !R ? null : rug.est === 1 ? -0.5 : rug.est === 2 ? 1 + R.avanco * D().sprint * apSprint() : rug.est === 3 ? 0.12 : null;   // recua ao inspirar, avança com o rugido, quase para quando vulnerável
+  const alvoVel = (congelado > 0 ? 0 : rv !== null ? rv : [(S.base !== undefined ? S.base : 0.8) + (S.amp !== undefined ? S.amp : 0.25) * Math.sin(tempo * 1.3) + (S.amp2 || 0) * Math.sin(tempo * 0.43), -0.6, 1 + (S.mult - 1) * D().sprint * apSprint()][fase]) * (lentoT > 0 && fase !== 1 && rug.est !== 1 && mer.est !== 1 && selo.est !== 1 ? 0.5 : 1);   // Lança de Gelo: metade da velocidade enquanto durar a lentidão   // na calmaria a velocidade "respira"
   velMult += (alvoVel - velMult) * Math.min(1, dt * 4);                            // troca de ritmo aos poucos, sem trancos
   const antes = cabeca;
   cabeca = Math.max(CAB_MIN, Math.min(TOTAL, cabeca + VEL * D().vel * apVel() * VELS[velIdx] * velMult * dt));
@@ -70,6 +71,11 @@ function atualizar(dt) {
     mer.dist += Math.max(0, cabeca - antes);
     const freioM = Math.max(0, velMult - 0.8) * VEL * D().vel * apVel() * VELS[velIdx] / 4;   // distância extra até desacelerar
     if (mer.dist + freioM >= mer.lim) mer.t = 0;
+  }
+  if (Z && selo.est === 2) {                                                     // virou pedra: mesmo limite de avanço do Mergulho; chegou lá, para e só espera a pedra passar
+    const passo = cabeca - antes, livre = Math.max(0, selo.lim - selo.dist);
+    if (passo > livre) cabeca = antes + livre;
+    selo.dist += Math.max(0, Math.min(passo, livre));
   }
   if (fase === 2) {                                                              // conta quanto o sprint já avançou
     sprintRestante -= Math.max(0, cabeca - antes);

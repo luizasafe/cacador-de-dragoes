@@ -40,6 +40,7 @@ function criarFundoBatalha(id) {
   const E = 2, nova = () => { const c = document.createElement("canvas"); c.width = W * E; c.height = H * E; const g = c.getContext("2d"); g.scale(E, E); g.lineCap = g.lineJoin = "round"; return [c, g]; };
   const [cb, b] = nova(), [cl, l] = nova(), fogo = id === "fogo";
   if (id === "branco") { fundoBrancoBatalha(b, l); return [cb, cl]; }
+  if (id === "pedra") { fundoPedraBatalha(b, l); return [cb, cl]; }
   const gr = b.createLinearGradient(0, 0, 0, H);
   (fogo ? ["#0f0a09", "#150d0b", "#24100a"] : ["#080e0d", "#0a1713", "#0e2a21"]).forEach((c, i) => gr.addColorStop(i / 2, c));
   b.fillStyle = gr; b.fillRect(0, 0, W, H);

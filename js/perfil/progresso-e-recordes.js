@@ -13,7 +13,7 @@ function progressoAtual() { const k = chaveModo(); return perfilJogador.modos[k]
 const NIVEL_SUMI = 5;
 const modosDe = id => DRAGOES.map(dr => perfilJogador.modos[dr.id + "|" + id]).filter(Boolean);
 const jaJogou = id => modosDe(id).some(m => m.xp > 0 || m.vitorias > 0 || m.derrotas > 0 || m.pontos > 0);
-const PROG_PROPRIA = { jade: "Jade", branco: "Celestial" };   // dragões com progressão de dificuldade PRÓPRIA (valor = nome curto usado nos avisos); o de Fogo usa a progressão da conta
+const PROG_PROPRIA = { jade: "Jade", branco: "Celestial", pedra: "de Pedra" };   // dragões com progressão de dificuldade PRÓPRIA (valor = nome curto usado nos avisos); o de Fogo usa a progressão da conta
 function dificLiberada(k, dr = dragaoSel) {       // "dr" = índice do dragão (o escolhido, se omitido)
   const id = DIFICULDADES[k].id;
   if (PROG_PROPRIA[DRAGOES[dr].id]) {              // Jade e Celestial: progressão própria. Aguada desde que o dragão acorda; Sumi depois de vencê-lo na Aguada; Nanquim depois de vencê-lo na Sumi. Quem já jogou nele na Sumi ou no Nanquim continua com elas
@@ -27,9 +27,11 @@ function dificLiberada(k, dr = dragaoSel) {       // "dr" = índice do dragão (
   return modosDe("medio").some(m => m.vitorias > 0) || jaJogou("dificil");
 }
 // Dragão de Jade: liberado depois de derrotar o Dragão de Fogo no Nanquim. Também calculado do progresso (quem já jogou com o Jade antes continua com ele).
-const dragaoLiberado = k => DRAGOES[k].id === "branco" ? brancoLiberado() : DRAGOES[k].id !== "jade" || DIFICULDADES.some(d => { const m = perfilJogador.modos["jade|" + d.id]; return m && (m.xp > 0 || m.vitorias > 0 || m.derrotas > 0 || m.pontos > 0); }) || !!(perfilJogador.modos["fogo|dificil"] && perfilJogador.modos["fogo|dificil"].vitorias > 0);
+const dragaoLiberado = k => DRAGOES[k].id === "branco" ? brancoLiberado() : DRAGOES[k].id === "pedra" ? pedraLiberado() : DRAGOES[k].id !== "jade" || DIFICULDADES.some(d => { const m = perfilJogador.modos["jade|" + d.id]; return m && (m.xp > 0 || m.vitorias > 0 || m.derrotas > 0 || m.pontos > 0); }) || !!(perfilJogador.modos["fogo|dificil"] && perfilJogador.modos["fogo|dificil"].vitorias > 0);
 // Dragão Celestial (id "branco"): liberado depois de derrotar o Dragão de Jade no Nanquim; as dificuldades dele abrem uma a uma (veja dificLiberada). Calculado só do progresso (nada fica gravado fora do save): quem já jogou nele continua com ele.
 const brancoLiberado = () => DIFICULDADES.some(d => { const m = perfilJogador.modos["branco|" + d.id]; return m && (m.xp > 0 || m.vitorias > 0 || m.derrotas > 0 || m.pontos > 0); }) || !!(perfilJogador.modos["jade|dificil"] && perfilJogador.modos["jade|dificil"].vitorias > 0);   // só pelo progresso (como o Jade): vitória no Jade em Nanquim, ou já ter jogado no Celestial
+// Dragão de Pedra: liberado depois de derrotar o Celestial no Nanquim, seguindo a mesma fila (Fogo, Jade, Celestial, Pedra). Quem já jogou nele continua com ele.
+const pedraLiberado = () => DIFICULDADES.some(d => { const m = perfilJogador.modos["pedra|" + d.id]; return m && (m.xp > 0 || m.vitorias > 0 || m.derrotas > 0 || m.pontos > 0); }) || !!(perfilJogador.modos["branco|dificil"] && perfilJogador.modos["branco|dificil"].vitorias > 0);
 const chaveVista = (k, dr = dragaoSel) => (PROG_PROPRIA[DRAGOES[dr].id] ? DRAGOES[dr].id + "|" : "") + DIFICULDADES[k].id;   // o que fica gravado em dificVistas: o id da dificuldade (e "dragão|id" para Jade e Celestial, que têm progressão própria)
 const dificPendentes = () => DIFICULDADES.map((d, k) => k).filter(k => dificLiberada(k) && !perfilJogador.dificVistas.includes(chaveVista(k)));   // liberadas, mas a animação de conquista ainda não rodou
 function ajustarDificuldades() {                  // roda ao abrir o jogo e depois de importar progresso

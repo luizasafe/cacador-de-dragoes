@@ -1,3 +1,12 @@
+## Próxima versão (número definido ao publicar)
+
+### Adicionado
+- Batalha do Dragão de Pedra: caminho em labirinto de templo, cenário de pátio com círculo de runas, vida ×5 e as três dificuldades com progressão própria. Acorda depois de vencer o Celestial no Nanquim.
+- Poder único, os Selos de Runa (`js/partida/selos-de-runa.js`): ele para, as runas acendem e 2 ou 3 partes ganham um selo. Quebrar todas a tempo racha o corpo (dano ×1,6); se sobrar alguma, ele vira pedra (25% do dano) e avança. A habilidade do herói racha o dragão na hora.
+- Três conquistas novas, uma por dificuldade. "Mestre dos Dragões" passa a pedir também o Dragão de Pedra (quem já tem a conquista continua com ela).
+
+---
+
 ## 1.95.0 — 2026-12-24
 
 ### Alterado
