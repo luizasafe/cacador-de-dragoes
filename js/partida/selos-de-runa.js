@@ -25,7 +25,7 @@ function escolherSelos(n) {                         // sorteia a primeira e pega
 }
 function faseDoSelo(est, t) { selo.est = est; selo.t = selo.tEst = t; }
 function racharPedra(t, txt) {
-  selo.partes = []; faseDoSelo(3, t); som("explosao"); tremor = Math.max(tremor, 6);
+  selo.partes = []; faseDoSelo(3, t); som("explosao"); tremor = Math.max(tremor, 3);
   for (const q of partes) if (q.viva && q.i % 3 === 0 && dentroTela(q, 0)) faisca(q.x, q.y, "#e6e1d0", 3, 130, 0.55, 2.1);   // lascas pelo corpo
   if (txt) textos.push({ x: CX, y: 150, txt, t: 1.2, grande: false, crit: false, cor: "#bdeeff" });
 }
@@ -47,7 +47,7 @@ function atualizarSelos(Z, dt) {
     selo.partes = selo.partes.filter(p => p.viva);
     if (!selo.partes.length) racharPedra(Z.racha);
     else if (selo.t <= 0) {                                                      // sobrou selo: vira pedra; cada selo quebrado encurta o tempo
-      faseDoSelo(2, Z.pedra * selo.partes.length / (selo.partes.length + selo.quebrados)); selo.partes = []; selo.dist = 0; selo.lim = compVisivel * Z.frac; som("furia"); tremor = Math.max(tremor, 6);
+      faseDoSelo(2, Z.pedra * selo.partes.length / (selo.partes.length + selo.quebrados)); selo.partes = []; selo.dist = 0; selo.lim = compVisivel * Z.frac; som("furia"); tremor = Math.max(tremor, 4);
     }
   } else if (selo.t <= 0) {
     faseDoSelo(0, 1); selo.prox = (Z.intervalo[0] + Math.random() * (Z.intervalo[1] - Z.intervalo[0])) * (1 + SPRINT.inicio.extra * Math.max(0, 1 - tempo / SPRINT.inicio.duracao)) * apInt();
