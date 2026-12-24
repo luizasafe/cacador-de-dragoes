@@ -56,7 +56,7 @@ function avisoDosSelos() {
   ctx.save();
   ctx.globalAlpha = (e === 2 ? 0.24 : 0.13) + pul * 0.16; ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
   ctx.globalAlpha = 1; ctx.textAlign = "center";
-  caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(12,22,31,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
+  caixaRedonda(72, 82, 216, 43, 14); ctx.fillStyle = "rgba(12,22,31,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
   ctx.fillStyle = cor; ctx.font = "bold 14px system-ui, sans-serif";
   ctx.fillText(e === 1 ? (n === 1 ? "QUEBRE O SELO: " : `QUEBRE OS ${n} SELOS: `) + Math.max(0, selo.t).toFixed(1) + "s" : e === 2 ? "VIROU PEDRA!" : "RACHOU! ATAQUE!", CX, 100, 200);
   barraB(83, 106, 194, 5, Math.max(0, Math.min(1, selo.t / selo.tEst)), cor, "rgba(242,227,198,.12)");

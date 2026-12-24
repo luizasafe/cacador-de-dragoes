@@ -248,20 +248,21 @@ function desenhar() {
   const TB = temaB();                              // cores da interface acompanham o dragão
   const cd = corDragao();                          // Lobby 2.0 na partida: os detalhes da interface usam a cor do dragão escolhido
   ctx.textAlign = "left"; ctx.font = "12px system-ui, sans-serif";
-  { const ls = ESTATS.map(l => l.filter(e => !estatsOcultas.includes(e.id)).map(e => e.texto()).join("   ")).filter(t => t);
+  { const ls = linhasEstats();
     ctx.font = "11px system-ui, sans-serif";
-    if (ls.length) { const lw = Math.min(262, Math.max(...ls.map(t => ctx.measureText(t).width))), pw = Math.ceil(lw) + 20;   // painel do tamanho exato do texto (no máximo até o botão de velocidade)
-      caixaRedonda(8, 44, pw, ls.length * 15 + 8, 11); ctx.fillStyle = "rgba(10,8,7,.5)"; ctx.fill(); ctx.strokeStyle = corAlfa(cd, 0.3); ctx.lineWidth = 1; ctx.stroke(); }   // painel leve atrás do texto
-    ctx.fillStyle = TB.texto; ls.forEach((t, k) => ctx.fillText(t, 18, 58 + k * 15, 262)); }   // fica logo abaixo da barra do topo
-  { const pres = inf && tempo >= APERTA.inicio;   // Infinito: a pressão sobe a cada minuto depois de APERTA.inicio
-    ctx.textAlign = "center"; ctx.fillStyle = TB.destaque; ctx.font = "bold 13px system-ui, sans-serif"; ctx.fillText(`PONTOS ${Math.floor(pontuacao).toLocaleString("pt-BR")}`, CX, pres ? 21 : 27, 120);
-    if (pres) { ctx.fillStyle = "#ff8a5c"; ctx.font = "bold 10px system-ui, sans-serif"; ctx.fillText(`PRESSÃO ${Math.floor(minAperta()) + 1}`, CX, 33, 120); }
-    ctx.textAlign = "left"; }
-  pressao("engrenagem", 4, 4, 36, 36);
-  discoB(22, 22, 16, cd, false);
-  ctx.strokeStyle = TB.texto; ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(22, 22, 4.5, 0, 7);   // engrenagem
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.moveTo(22 + Math.cos(a) * 7, 22 + Math.sin(a) * 7); ctx.lineTo(22 + Math.cos(a) * 9.8, 22 + Math.sin(a) * 9.8); }
-  ctx.stroke(); ctx.lineCap = "butt"; ctx.restore();
+    if (ls.length) { const lw = Math.min(262, Math.max(...ls.map(t => ctx.measureText(t).width))), pw = Math.ceil(lw) + 20;   // painel do tamanho exato do texto 
+      const ey = BARRA.y + 24;
+      caixaRedonda(14, ey, pw, ls.length * 15 + 8, 11); ctx.fillStyle = "rgba(10,8,7,.5)"; ctx.fill(); ctx.strokeStyle = corAlfa(cd, 0.3); ctx.lineWidth = 1; ctx.stroke(); }   // painel leve atrás do texto
+    ctx.fillStyle = TB.texto; ls.forEach((t, k) => ctx.fillText(t, 24, BARRA.y + 38 + k * 15, 262)); }   // fica logo abaixo da barra do topo
+  { const pres = inf && tempo >= APERTA.inicio, by = BARRA.y;   // Infinito: a pressão sobe a cada minuto depois de APERTA.inicio
+    ctx.textAlign = "left"; ctx.fillStyle = TB.destaque; ctx.font = "bold 13px system-ui, sans-serif"; ctx.fillText(`PONTOS ${Math.floor(pontuacao).toLocaleString("pt-BR")}`, BARRA.pontosX, pres || mostrarFps ? by - 1 : by + 5, 108);
+    if (pres) { ctx.fillStyle = "#ff8a5c"; ctx.font = "bold 10px system-ui, sans-serif"; ctx.fillText(`PRESSÃO ${Math.floor(minAperta()) + 1}`, BARRA.pontosX + (mostrarFps ? 44 : 0), by + 12, mostrarFps ? 66 : 108); } }
+  { const ex = BARRA.engX, ey = BARRA.y;
+    pressao("engrenagem", ex - 18, ey - 18, 36, 36);
+    discoB(ex, ey, BARRA.r, cd, false);
+    ctx.strokeStyle = TB.texto; ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, 7);   // engrenagem
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.moveTo(ex + Math.cos(a) * 7, ey + Math.sin(a) * 7); ctx.lineTo(ex + Math.cos(a) * 9.8, ey + Math.sin(a) * 9.8); }
+    ctx.stroke(); ctx.lineCap = "butt"; ctx.restore(); }
   pressao("velocidade", BOTAO_VEL.x, BOTAO_VEL.y, BOTAO_VEL.w, BOTAO_VEL.h);
   pilulaB(BOTAO_VEL.x, BOTAO_VEL.y, BOTAO_VEL.w, BOTAO_VEL.h, cd, !!velIdx, TB.ativo);   // botão de velocidade do dragão
   ctx.fillStyle = velIdx ? TB.ativo : TB.texto; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "center";
@@ -281,7 +282,7 @@ function desenhar() {
     ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
     ctx.globalAlpha = 1;
     ctx.textAlign = "center";
-    caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(13,10,9,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
+    caixaRedonda(72, 82, 216, 43, 14); ctx.fillStyle = "rgba(13,10,9,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
     ctx.fillStyle = cor; ctx.font = "bold 15px system-ui, sans-serif";
     ctx.fillText(fase === 1 ? `${duplaFeita ? "SEGUNDO SPRINT" : "SPRINT"} EM ${Math.max(0, ciclo).toFixed(1)}s` : "DRAGÃO EM FÚRIA!", CX, 100);
     // barra de preparação que esvazia até o disparo
@@ -304,7 +305,7 @@ function desenhar() {
     }
     ctx.globalAlpha = (rug.est === 1 ? 0.14 : rug.est === 2 ? 0.3 : 0.12) + pul * 0.18; ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
     ctx.globalAlpha = 1; ctx.textAlign = "center";
-    caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(10,14,26,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
+    caixaRedonda(72, 82, 216, 43, 14); ctx.fillStyle = "rgba(10,14,26,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
     ctx.fillStyle = cor; ctx.font = "bold 14px system-ui, sans-serif";
     ctx.fillText(rug.est === 1 ? `RUGIDO CELESTIAL EM ${Math.max(0, rug.t).toFixed(1)}s` : rug.est === 2 ? "RUGIDO!" : "ABERTURA! ATAQUE!", CX, 100);
     const prog = rug.est === 1 ? rug.t / Rg.aviso : rug.est === 3 ? rug.t / Rg.vuln : 1;
@@ -318,7 +319,7 @@ function desenhar() {
     ctx.save();
     ctx.globalAlpha = (mer.est === 1 ? 0.14 : mer.est === 2 ? 0.22 : 0.12) + pul * 0.16; ctx.strokeStyle = cor; ctx.lineWidth = 7; molduraTela(4);
     ctx.globalAlpha = 1; ctx.textAlign = "center";
-    caixaRedonda(66, 82, 216, 43, 14); ctx.fillStyle = "rgba(8,24,26,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
+    caixaRedonda(72, 82, 216, 43, 14); ctx.fillStyle = "rgba(8,24,26,.9)"; ctx.fill(); ctx.strokeStyle = corAlfa(cor, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
     ctx.fillStyle = cor; ctx.font = "bold 14px system-ui, sans-serif";
     ctx.fillText(mer.est === 1 ? `MERGULHO EM ${Math.max(0, mer.t).toFixed(1)}s` : mer.est === 2 ? "SUBMERSO! TIROS PASSAM" : "OFEGANTE! ATAQUE!", CX, 100);
     const prog = mer.est === 1 ? mer.t / Mh.aviso : mer.est === 2 ? mer.t / Mh.sub : mer.t / Mh.ofega;
@@ -335,9 +336,9 @@ function desenhar() {
     if (ehSol()) { ctx.globalAlpha = 0.22 * (1 - k); ctx.fillStyle = "#fff2b8"; pintarTudo(); }   // clarão suave da Esplendor
     ctx.globalAlpha = 1;
   }
-  pressao("ajuda", 318, 8, 28, 28);
-  discoB(332, 22, 14, cd, false);   // botão "?" (ajuda)
-  ctx.fillStyle = "#f2e3c6"; ctx.font = "bold 16px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("?", 332, 28); ctx.textAlign = "left"; ctx.restore();
+  pressao("ajuda", BARRA.ajudaX - 18, BARRA.y - 18, 36, 36);
+  discoB(BARRA.ajudaX, BARRA.y, BARRA.r, cd, false);   // botão "?" (ajuda)
+  ctx.fillStyle = "#f2e3c6"; ctx.font = "bold 16px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("?", BARRA.ajudaX, BARRA.y + 6); ctx.textAlign = "left"; ctx.restore();
   if (congelado > 0 && !fim && !escolha) { ctx.fillStyle = ehSol() ? "#ffd34a" : "#8fb4ff"; ctx.font = "16px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText(ehSol() ? "Dragão ofuscado!" : "Dragão preso na tinta!", CX, 118); ctx.textAlign = "left"; }
   {                                                      // botão da habilidade ativa: Pincelada (2 usos por partida)
     const ativo = cargas > 0 && congelado <= 0;
@@ -353,17 +354,17 @@ function desenhar() {
     ctx.restore();
   }
   const GA = geoArmas();
-  { const gb = ctx.createLinearGradient(0, H - 66, 0, H); gb.addColorStop(0, "rgba(10,8,7,0)"); gb.addColorStop(1, "rgba(10,8,7,.6)"); ctx.fillStyle = gb; ctx.fillRect(-30, H - 66, W + 60, 66 + foraBase + 30); }   // véu suave embaixo, como a barra do lobby
+  { const gb = ctx.createLinearGradient(0, GA.y - 16, 0, GA.y + 50); gb.addColorStop(0, "rgba(10,8,7,0)"); gb.addColorStop(1, "rgba(10,8,7,.6)"); ctx.fillStyle = gb; ctx.fillRect(-30, GA.y - 16, W + 60, H + foraBase + 30 - (GA.y - 16)); }   // véu suave embaixo, como a barra do lobby
   for (let k = 0; k < GA.n; k++) {                 // barra de armas (cresce com os espaços extras do Infinito)
-    const x = 14 + k * GA.passo, y = H - 50, w = GA.w, ok = k < meus.length, a = ok ? ARMAS[meus[k]] : null, sel = ok && meus[k] === armaSel;
+    const x = GA.x + k * GA.passo, y = GA.y, w = GA.w, ok = k < meus.length, a = ok ? ARMAS[meus[k]] : null, sel = ok && meus[k] === armaSel;
     pressao("arma" + k, x, y, w, 40, ok);
     caixaRedonda(x, y, w, 40, 11); ctx.fillStyle = ok ? corAlfa(TB.painel2, 0.82) : "rgba(242,227,198,.03)"; ctx.fill();
     if (sel) { ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = corDe(a); caixaRedonda(x, y, w, 40, 11); ctx.fill(); ctx.restore(); aureolaCaixa(x, y, w, 40, 11, corDe(a), 0.9); }   // arma principal: tom e brilho da raridade
     caixaRedonda(x, y, w, 40, 11); if (!ok) ctx.setLineDash([3, 3]);                  // espaço vazio: contorno tracejado
     ctx.strokeStyle = sel ? corDe(a) : ok ? corAlfa(cd, 0.42) : "rgba(242,227,198,.14)"; ctx.lineWidth = sel ? 1.6 : 1; ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = ok ? corDe(a) : "#4a4038"; ctx.textAlign = "center"; ctx.font = (w >= 56 ? 11 : w >= 44 ? 9 : 7) + "px system-ui, sans-serif";
-    ctx.fillText(ok ? a.curto : "?", x + w / 2, y + 24, w - 4);
-    if (sel) ctx.fillText(w >= 56 ? "★ +20%" : "★", x + w / 2, y + 36, w - 4);
+    ctx.fillText(ok ? a.curto : "?", x + w / 2, y + (sel ? 18 : 24), w - 4);
+    if (sel) ctx.fillText(w >= 56 ? "★ +20%" : "★", x + w / 2, y + 32, w - 4);
     ctx.restore();
   }
   if (fim && bauFinal && bauVisto) { const _jb = janelaIni("bau"); desenharBauFinal(); janelaFim(_jb); }

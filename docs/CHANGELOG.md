@@ -11,6 +11,20 @@
 
 ---
 
+## 1.96.1 — 2026-12-24
+
+### Alterado
+- Topo da partida numa barra só: engrenagem, PONTOS (com FPS e PRESSÃO embaixo), Dragão Nx, Dano e ?. Antes, Dragão Nx e Dano ficavam sobre a entrada do Dragão de Fogo.
+- Em telas altas, a barra sobe e as cartas e a habilidade descem, usando a sobra da área segura (`folgaTopo` e `folgaBase`, em `js/nucleo/tela.js`).
+- Margem de 14 dos dois lados, engrenagem e ? do mesmo tamanho, texto centrado na carta principal e avisos (SPRINT, RUGIDO, MERGULHO) no meio da tela.
+- O painel de Dano abre embaixo das estatísticas quando elas estão ligadas.
+- Caminho do dragão, tiros, dificuldade e recordes não mudam.
+
+### Pendente
+- Validar em iPhone real.
+
+---
+
 ## 1.96.0 — 2026-12-24
 
 ### Alterado

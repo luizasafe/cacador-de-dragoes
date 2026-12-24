@@ -7,6 +7,8 @@ let escala = 1;
 // O jogo (toques, caminho do dragão, tiros) vive sempre em 360x640. Em telas mais altas, o que sobra em cima e embaixo recebe só cenário:
 // foraTopo e foraBase dizem quantas unidades existem acima de y = 0 e abaixo de y = H. Nenhuma regra do jogo pode depender delas.
 let foraTopo = 0, foraBase = 0;
+// folgaTopo e folgaBase: quanto a interface da partida (barra de cima, habilidade e cartas) pode sair da área 360x640 sem entrar na área do relógio nem na da barra do iPhone.
+let folgaTopo = 0, folgaBase = 0;
 let escalaPx = 1, topoPx = 0;                       // pixels reais por unidade lógica e pixel do canvas onde fica y = 0
 const telaToda = document.getElementById("tela");
 let telaMedidas = "";                               // medidas usadas no último ajuste
@@ -21,6 +23,8 @@ function ajustar() {
   escalaPx = escala * dpr;
   topoPx = Math.max(0, Math.round((topo + (alt - H * escala) / 2) * dpr));   // o jogo fica no meio da área segura
   foraTopo = topoPx / escalaPx; foraBase = Math.max(0, cv.height / escalaPx - H - foraTopo);
+  const sobra = (alt / escala - H) / 2;             // sobra igual em cima e embaixo, dentro da área segura
+  folgaTopo = Math.max(0, sobra); folgaBase = folgaTopo + Math.min(8, Math.max(0, foraBase - folgaTopo) / 3);   // embaixo, com a barra do iPhone, desce mais um pouco
   matrizBase();
 }
 function matrizBase() { ctx.setTransform(escalaPx, 0, 0, escalaPx, 0, topoPx); }   // matriz normal da tela: sem tremor nem zoom

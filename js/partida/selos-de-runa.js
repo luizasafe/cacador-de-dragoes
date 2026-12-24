@@ -5,10 +5,10 @@
 // est: 0 nada, 1 selos acendendo, 2 virou pedra, 3 rachado. partes = partes com selo; pele = quanto o corpo já endureceu (0 a 1); reage e giro = anel da cabeça; tEst = duração da fase atual
 function novoSelo() { const Z = DRAGOES[dragaoSel].selos; return { est: 0, t: 0, tEst: 1, prox: Z ? Z.primeiro : 30, partes: [], quebrados: 0, dist: 0, lim: 0, pele: 0, reage: 0, giro: 0 }; }
 
-// Partes que podem ganhar selo: visíveis, sem baú, longe dos botões e com a linha de tiro livre (nenhuma outra parte entre ela e o herói)
+// Partes que podem ganhar selo: visíveis, sem baú, longe dos botões e do aviso (medidas da tela 360x640, iguais em todo aparelho) e com a linha de tiro livre (nenhuma outra parte entre ela e o herói)
 function partesParaSelo() {
   const vis = partes.filter(p => p.viva && dentroTela(p));
-  return vis.filter(p => !p.cab && p.rank > 3 && p.tipo === "normal" && p.x > 14 && p.x < W - 14 && p.y > 20 && p.y < H - 66 && !(p.x > 276 && p.y < 134) && Math.hypot(p.x - SKILL.x, p.y - SKILL.y) > 60
+  return vis.filter(p => !p.cab && p.rank > 3 && p.tipo === "normal" && p.x > 14 && p.x < W - 14 && p.y > 50 && p.y < H - 66 && !(p.y < 140 && p.x > 58 && p.x < 302) && Math.hypot(p.x - 320, p.y - 550) > 60
     && !vis.some(q => Math.abs(q.rank - p.rank) > 2 && Math.hypot(q.x - CX, q.y - CY) < Math.hypot(p.x - CX, p.y - CY) && distSeg(q.x, q.y, CX, CY, p.x, p.y) < raio(q) + 4));
 }
 function escolherSelos(n) {                         // sorteia a primeira e pega as outras o mais longe possível em ângulo: o jogador precisa girar a mira

@@ -1,8 +1,9 @@
 // Caçador de Dragão · loop principal do jogo
-function desenharFps() {                           // canto direito; no jogo fica abaixo do botão "?"
-  ctx.save(); ctx.textAlign = "right"; ctx.font = "bold 11px system-ui, sans-serif";
+function desenharFps() {                           // no lobby, canto direito; no jogo, embaixo de PONTOS
+  const jogo = tela === "jogo";
+  ctx.save(); ctx.textAlign = jogo ? "left" : "right"; ctx.font = `bold ${jogo ? 10 : 11}px system-ui, sans-serif`;
   ctx.fillStyle = fps >= 50 ? "#8fd18a" : fps >= 30 ? "#ffd36b" : "#ff8a7a";   // verde = liso, amarelo = caindo, vermelho = travando
-  ctx.fillText("FPS " + (fps || "--"), W - 8, tela === "lobby" ? 14 : 52);
+  ctx.fillText("FPS " + (fps || "--"), jogo ? BARRA.pontosX : W - 8, jogo ? BARRA.y + 12 : 14);
   ctx.restore();
 }
 let ultimo = performance.now();

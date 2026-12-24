@@ -118,8 +118,8 @@ function aoTocar(e) {                             // o que cada toque faz (menus
     if (botao) { if (botao.id !== confirmar) confirmar = null; botao.acao(); }
     return;
   }
-  if (Math.hypot(p.x - 332, p.y - 22) < 22) { ajuda = true; paginaAjuda = 0; return; }   // botão ? abre a ajuda
-  if (!fim && p.x < 40 && p.y < 40) { abrirPainel("pausa"); return; }                   // engrenagem
+  if (Math.hypot(p.x - BARRA.ajudaX, p.y - BARRA.y) < 22) { ajuda = true; paginaAjuda = 0; return; }   // botão ? abre a ajuda
+  if (!fim && Math.hypot(p.x - BARRA.engX, p.y - BARRA.y) < 24) { abrirPainel("pausa"); return; }                   // engrenagem
   if (!fim && dentroDe(p, BOTAO_DANO)) { verDano = !verDano; guardar("verDano", verDano ? "1" : "0"); som("carta"); return; }   // botão "Dano": abre/fecha o painel (o jogo não pausa)
   if (!fim && verDano) { const P = PAINEL_DANO; if (p.x >= P.x && p.x <= P.x + P.w && p.y >= P.y && p.y <= P.y + linhasDano().altura) { tocarPainelDano(p); return; } }   // toque na lista de dano
   if (fim) {                                      // telas de fim: só o botão embaixo avança, e só depois da trava
@@ -132,7 +132,8 @@ function aoTocar(e) {                             // o que cada toque faz (menus
   }
   if (Math.hypot(p.x - SKILL.x, p.y - SKILL.y) < 30) { usarHabilidade(); return; }   // botão da Pincelada
   if (dentroDe(p, BOTAO_VEL)) { velIdx = (velIdx + 1) % VELS.length; return; }   // 1x, 2x, 3x, 5x, 7x e volta ao 1x
-  if (p.y > H - 56) { const s = Math.floor((p.x - 14) / geoArmas().passo); if (s >= 0 && s < meus.length) armaSel = meus[s]; return; }
+  const GA = geoArmas();
+  if (p.y > GA.y - 6) { const s = Math.floor((p.x - GA.x) / GA.passo); if (s >= 0 && s < meus.length) armaSel = meus[s]; return; }
   mirando = true; base = p; apontar(p);
   return "mira";                                  // avisa quem chamou que este toque foi de mira (não de botão)
 }
