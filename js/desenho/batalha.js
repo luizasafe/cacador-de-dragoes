@@ -17,11 +17,11 @@ function desenhar() {
     for (const s of [-1, 1]) {
       const e = [p.x + nx * s * 7, p.y + ny * s * 7], j = [e[0] + nx * s * 8 - ux * 4, e[1] + ny * s * 8 - uy * 4], f = [j[0] + nx * s * 4 + ux * 5, j[1] + ny * s * 4 + uy * 5];
       for (const [lw, cor] of [[8, K.contorno], [5, K.perna]]) { ctx.lineWidth = lw; ctx.strokeStyle = cor; ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(j[0], j[1]); ctx.lineTo(f[0], f[1]); ctx.stroke(); }
-      if (K.pedra) { pataPedra(f[0], f[1], Math.atan2(ny * s * 0.8 + uy * 0.6, nx * s * 0.8 + ux * 0.6), K); continue; }
       ctx.lineWidth = 1.5; ctx.strokeStyle = K.ouro; const ga = Math.atan2(ny * s, nx * s);
       for (const d of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.lineTo(f[0] + Math.cos(ga + d) * 6, f[1] + Math.sin(ga + d) * 6); ctx.stroke(); }   // garras
     }
   }
+  if (K.pedra) rochasPedraBatalha(vis, liga, K);                                 // Pedra: lascas de rocha dos dois lados, por baixo do corpo
   for (let pf = vis.length - 1; pf >= 0; ) {                                     // cada trecho conectado é desenhado como uma única forma contínua
     let pi = pf;
     while (pi > 0 && liga(vis[pi], vis[pi - 1])) pi--;                            // só separa onde existe uma parte destruída

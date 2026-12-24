@@ -1,9 +1,17 @@
 // Caçador de Dragão · Dragão de Pedra na batalha: corpo, selos, avisos e cenário
-// As runas, a cabeça, as patas e a cauda são as mesmas do lobby (js/lobby/dragao-pedra.js).
+// As runas, a cabeça, as rochas e a cauda são as mesmas do lobby (js/lobby/dragao-pedra.js).
 
 function luzRunaBatalha(u) {                        // brilho da runa do lugar u (0 = fim do corpo visível, 1 = cabeça)
   if (selo.est === 1) return suave(((1 - selo.t / selo.tEst) * 1.1 - u) / 0.08);
   return selo.est === 2 ? 1 : selo.est === 3 ? 0 : 0.18 + 0.14 * Math.sin(tempo * 1.4 - u * 9);
+}
+function rochasPedraBatalha(vis, liga, K) {
+  const cor = selo.pele > 0.5 ? { contorno: "#33363d", focinho: "#767a82", brilho: "#a4a8ae" } : K;   // endurecido: cinza, como o corpo
+  for (let k = 1; k < vis.length - 1; k++) {
+    const p = vis[k], a = vis[k - 1], b = vis[k + 1]; if (p.i % 3 !== 1 || !liga(a, p) || !liga(p, b)) continue;
+    const l = Math.hypot(a.x - b.x, a.y - b.y) || 1, f = Math.min(1, 0.45 + 0.55 * (restantes - p.rank) / 36);   // afinam junto com a cauda
+    rochasPedra(p.x, p.y, (a.x - b.x) / l, (a.y - b.y) / l, 10 * f, (p.i % 2 ? 8 : 11) * f, cor);
+  }
 }
 function corpoPedraBatalha(vis, liga) {
   const linha = () => { ctx.beginPath(); vis.forEach((p, k) => { if (k === 0 || !liga(vis[k - 1], p)) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke(); };
