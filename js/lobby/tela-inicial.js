@@ -18,12 +18,12 @@ function desenharLobby() {
     const z = 1 + 0.012 * dragLobby.respira; ctx.translate(CX, CY); ctx.scale(z, z); ctx.translate(-CX, -CY);
   }
   if (menuArmas || menuPerfil || menuHerois) {
-    ctx.fillStyle = "#14110f"; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = "#14110f"; pintarTudo();
     if (menuArmas || menuHerois || menuPerfil) {       // Lobby 2.0: sem as linhas douradas; só um brilho suave no topo e outro embaixo, na cor do dragão escolhido
       const cd = menuHerois ? HEROIS[heroiVisto].tema.acento : corDragao(), g1 = ctx.createRadialGradient(CX, menuHerois ? 230 : 60, 10, CX, menuHerois ? 230 : 60, 300); g1.addColorStop(0, corAlfa(cd, 0.16)); g1.addColorStop(1, corAlfa(cd, 0));
-      ctx.fillStyle = g1; ctx.fillRect(-20, -20, W + 40, H + 40);
+      ctx.fillStyle = g1; pintarTudo();
       const g2 = ctx.createRadialGradient(CX, 560, 10, CX, 560, 240); g2.addColorStop(0, corAlfa(cd, 0.08)); g2.addColorStop(1, corAlfa(cd, 0));
-      ctx.fillStyle = g2; ctx.fillRect(-20, 330, W + 40, H + 40 - 330);   // vai até o fim da tela: antes parava em y=590 e, vista através da barra (translúcida), fazia um degrau de dois tons
+      ctx.fillStyle = g2; ctx.fillRect(-20, 330, W + 40, H + foraBase + 40 - 330);   // vai até o fim da tela: antes parava em y=590 e, vista através da barra (translúcida), fazia um degrau de dois tons
     } else {
     ctx.strokeStyle = "rgba(232,178,58,.10)"; ctx.lineWidth = 1;
     for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } }

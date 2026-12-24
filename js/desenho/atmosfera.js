@@ -17,36 +17,36 @@ function desenharAtmosferaBatalha() {              // moldura viva do dragão: b
   ctx.save();
   ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = vinhetasBatalha[id];
   if (id === "fogo") {
-    ctx.globalAlpha = 0.20 + 0.07 * Math.sin(T * 1.3) + 0.04 * Math.sin(T * 3.1); ctx.fillRect(0, 0, W, H);                      // calor nas bordas, respirando
-    const gb = ctx.createLinearGradient(0, H, 0, H - 110); gb.addColorStop(0, `rgba(${t.luz},0.30)`); gb.addColorStop(1, `rgba(${t.luz},0)`);
-    ctx.globalAlpha = 0.65 + 0.35 * Math.sin(T * 2.1 + 1); ctx.fillStyle = gb; ctx.fillRect(0, H - 110, W, 110);                  // brasa mais forte embaixo
-    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(255,150,60,${0.30 + 0.15 * Math.sin(T * 2.6)})`; ctx.lineWidth = 2; ctx.strokeRect(3, 3, W - 6, H - 6);   // fio de brasa na moldura
+    ctx.globalAlpha = 0.20 + 0.07 * Math.sin(T * 1.3) + 0.04 * Math.sin(T * 3.1); pintarTudo();                      // calor nas bordas, respirando
+    const base = H + foraBase, gb = ctx.createLinearGradient(0, base, 0, base - 110); gb.addColorStop(0, `rgba(${t.luz},0.30)`); gb.addColorStop(1, `rgba(${t.luz},0)`);
+    ctx.globalAlpha = 0.65 + 0.35 * Math.sin(T * 2.1 + 1); ctx.fillStyle = gb; ctx.fillRect(-30, base - 110, W + 60, 140);                  // brasa mais forte embaixo
+    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(255,150,60,${0.30 + 0.15 * Math.sin(T * 2.6)})`; ctx.lineWidth = 2; molduraTela(3);   // fio de brasa na moldura
   } else if (id === "branco") {                    // brilho violeta nas bordas e raios de luz dourada esvoaçando nos cantos de cima
-    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(T * 0.7); ctx.fillRect(0, 0, W, H);
-    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${t.luz},${0.26 + 0.1 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; ctx.strokeRect(3, 3, W - 6, H - 6);
+    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(T * 0.7); pintarTudo();
+    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${t.luz},${0.26 + 0.1 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; molduraTela(3);
     ctx.globalCompositeOperation = "source-over";
-    for (const s of [-1, 1]) for (let k = 0; k < 5; k++) tufo(s < 0 ? 2 : W - 2, 2, (s < 0 ? 0.35 + k * 0.2 : Math.PI - 0.35 - k * 0.2) + Math.sin(T * 1.4 + k + s) * 0.08, 38 - k * 3, 4, s * 0.18, k % 2 ? "rgba(255,226,150,.5)" : "rgba(255,247,220,.42)", null);
+    for (const s of [-1, 1]) for (let k = 0; k < 5; k++) tufo(s < 0 ? 2 : W - 2, 2 - foraTopo, (s < 0 ? 0.35 + k * 0.2 : Math.PI - 0.35 - k * 0.2) + Math.sin(T * 1.4 + k + s) * 0.08, 38 - k * 3, 4, s * 0.18, k % 2 ? "rgba(255,226,150,.5)" : "rgba(255,247,220,.42)", null);
   } else {
-    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(T * 0.7); ctx.fillRect(0, 0, W, H);                                                  // névoa esmeralda nas bordas
-    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${t.luz},${0.26 + 0.1 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; ctx.strokeRect(3, 3, W - 6, H - 6);
+    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(T * 0.7); pintarTudo();                                                  // névoa esmeralda nas bordas
+    ctx.globalAlpha = 1; ctx.strokeStyle = `rgba(${t.luz},${0.26 + 0.1 * Math.sin(T * 0.9)})`; ctx.lineWidth = 1.5; molduraTela(3);
     ctx.globalCompositeOperation = "source-over"; ctx.lineCap = "round";                                                          // pinceladas de tinta nos cantos de cima
-    for (const [x, y, sx] of [[4, 4, 1], [W - 4, 4, -1]]) { ctx.strokeStyle = `rgba(${t.luz},0.5)`; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, y + 30); ctx.quadraticCurveTo(x, y, x + sx * 30, y); ctx.stroke(); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + sx * 4, y + 38); ctx.quadraticCurveTo(x + sx * 4, y + 4, x + sx * 38, y + 4); ctx.stroke(); }
+    for (const [x, y, sx] of [[4, 4 - foraTopo, 1], [W - 4, 4 - foraTopo, -1]]) { ctx.strokeStyle = `rgba(${t.luz},0.5)`; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, y + 30); ctx.quadraticCurveTo(x, y, x + sx * 30, y); ctx.stroke(); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + sx * 4, y + 38); ctx.quadraticCurveTo(x + sx * 4, y + 4, x + sx * 38, y + 4); ctx.stroke(); }
   }
   ctx.restore();
 }
 function desenharFundoBatalha() {
-  const id = DRAGOES[dragaoSel].id, f = fundosBatalha[id] || (fundosBatalha[id] = criarFundoBatalha(id));
-  ctx.fillStyle = "#14110f"; ctx.fillRect(-20, -20, W + 40, H + 40);
-  ctx.drawImage(f[0], 0, 0, W, H);
+  const id = DRAGOES[dragaoSel].id, f = fundoBatalha(id), alt = f.alt, base = H + foraBase, sobe = base + foraTopo;   // sobe = altura que as partículas percorrem
+  ctx.fillStyle = "#14110f"; pintarTudo();
+  ctx.drawImage(f[0], 0, -f.topo, W, alt);
   ctx.save(); ctx.globalCompositeOperation = "lighter";
-  if (id === "jade") { const T = tempo; ctx.globalAlpha = 0.7 + 0.3 * Math.sin(T * 0.35); ctx.drawImage(f[1], -W * 0.03 + Math.sin(T * 0.11) * 9, -H * 0.03 + Math.cos(T * 0.08) * 14, W * 1.06, H * 1.06); }   // lavados de tinta flutuando devagar
-  else { ctx.globalAlpha = 0.7 + 0.3 * Math.sin(tempo * 0.8); ctx.drawImage(f[1], 0, 0, W, H); }                                                     // fogo: o brilho das frestas respira
+  if (id === "jade") { const T = tempo; ctx.globalAlpha = 0.7 + 0.3 * Math.sin(T * 0.35); ctx.drawImage(f[1], -W * 0.03 + Math.sin(T * 0.11) * 9, -f.topo - alt * 0.03 + Math.cos(T * 0.08) * 14, W * 1.06, alt * 1.06); }   // lavados de tinta flutuando devagar
+  else { ctx.globalAlpha = 0.7 + 0.3 * Math.sin(tempo * 0.8); ctx.drawImage(f[1], 0, -f.topo, W, alt); }                                                     // fogo: o brilho das frestas respira
   ctx.restore();
   if (id === "fogo") {                             // cinzas e brasas subindo devagar, só pelas laterais (o centro fica limpo); tudo calculado pelo tempo
     const T = tempo;
     for (let k = 0; k < 36; k++) {
       const a = sorteioFixo(k + 1), b = sorteioFixo(k + 101), c = sorteioFixo(k + 201), brasa = k % 3 === 0;
-      const t = (T / ((brasa ? 8 : 14) + 10 * a) + b) % 1, x = (c < 0.5 ? c * 2 * 100 : 260 + (c - 0.5) * 2 * 100) + Math.sin(T * (0.3 + 0.3 * a) + k) * 12, y = H + 20 - t * (H + 40);
+      const t = (T / ((brasa ? 8 : 14) + 10 * a) + b) % 1, x = (c < 0.5 ? c * 2 * 100 : 260 + (c - 0.5) * 2 * 100) + Math.sin(T * (0.3 + 0.3 * a) + k) * 12, y = base + 20 - t * (sobe + 40);
       ctx.globalAlpha = Math.sin(Math.PI * t) * (brasa ? 0.45 * (0.5 + 0.5 * Math.sin(T * 5 + k)) : 0.28);
       ctx.fillStyle = brasa ? "#ff7a1e" : "#a89c92"; ctx.beginPath(); ctx.arc(x, y, brasa ? 0.9 + 0.9 * a : 1.1 + 1.2 * a, 0, 7); ctx.fill();
     }
@@ -55,7 +55,7 @@ function desenharFundoBatalha() {
   if (id === "branco") {                           // poeira de estrelas subindo devagar, só pelas laterais (o centro fica limpo)
     const T = tempo, sf = sorteioFixo;
     for (let k = 0; k < 34; k++) { const a = sf(k + 1), b = sf(k + 101), c = sf(k + 201), t = (T / (9 + 8 * a) + b) % 1, x = (c < 0.5 ? c * 2 * 90 : 270 + (c - 0.5) * 2 * 90) + Math.sin(T * (0.4 + 0.4 * a) + k) * 14;
-      ctx.globalAlpha = Math.sin(Math.PI * t) * (0.3 + 0.25 * a); ctx.fillStyle = k % 3 ? "#ffe3a0" : "#e6dcff"; ctx.beginPath(); ctx.arc(x, H + 10 - t * (H + 20), 0.9 + 1.4 * b, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = Math.sin(Math.PI * t) * (0.3 + 0.25 * a); ctx.fillStyle = k % 3 ? "#ffe3a0" : "#e6dcff"; ctx.beginPath(); ctx.arc(x, base + 10 - t * (sobe + 20), 0.9 + 1.4 * b, 0, 7); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
   if (id === "jade") {                             // marolas de tinta e carpas distantes, tudo calculado pelo tempo (nada é guardado)

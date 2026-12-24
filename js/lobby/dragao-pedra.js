@@ -107,7 +107,7 @@ const COLUNAS_PEDRA = [[14, 250, 11], [80, 322, 9], [146, 292, 10], [214, 300, 1
 function desenharClimaPedra() {
   const T = reduzirMov ? 0 : tempo, CHAO = 578, sf = sorteioFixo, F = dragLobby && dragLobby.id === "pedra" ? dragLobby.reage : 0;
   const g = ctx.createLinearGradient(0, 0, 0, CHAO); ["#0d1420", "#152739", "#264a5e"].forEach((c, i) => g.addColorStop(i / 2, c));
-  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+  ctx.fillStyle = g; pintarTudo();
   ctx.save(); brilhoRedondo(CX, 330, 240, "90,180,220", 0.12 + 0.03 * Math.sin(T * 0.8) + 0.12 * F);
   for (const [x, y, l] of COLUNAS_PEDRA) {
     ctx.fillStyle = "#14283a"; ctx.fillRect(x - l, y, l * 2, CHAO + 4 - y); ctx.fillRect(x - l - 5, y - 7, l * 2 + 10, 9);
@@ -115,7 +115,7 @@ function desenharClimaPedra() {
   }
   for (let k = 0; k < 8; k++) { const r = 80 + 60 * sf(k + 1500), x = ((T * (4 + 6 * sf(k + 1510)) + sf(k + 1520) * (W + 2 * r)) % (W + 2 * r)) - r; ctx.save(); ctx.translate(x, 300 + k * 36); ctx.scale(1, 0.4); brilhoRedondo(0, 0, r, "150,205,225", 0.08); ctx.restore(); }   // bruma
   for (let k = 0; k < 20; k++) {                    // pontos de luz subindo devagar
-    const a = sf(k + 1700), b = sf(k + 1730), x = ((a * W + Math.sin(T * 0.4 + k) * 16) % W + W) % W, y = CHAO - ((T * (5 + 9 * b) + sf(k + 1760) * CHAO) % CHAO), al = (0.3 + 0.4 * F) * (0.6 + 0.4 * Math.sin(T * 1.6 + k * 2));
+    const a = sf(k + 1700), b = sf(k + 1730), x = ((a * W + Math.sin(T * 0.4 + k) * 16) % W + W) % W, y = CHAO - ((T * (5 + 9 * b) + sf(k + 1760) * CHAO) % (CHAO + foraTopo)), al = (0.3 + 0.4 * F) * (0.6 + 0.4 * Math.sin(T * 1.6 + k * 2));
     ctx.fillStyle = `rgba(150,225,255,${al * 0.25})`; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); ctx.fillStyle = `rgba(200,240,255,${al})`; ctx.beginPath(); ctx.arc(x, y, 0.8 + 0.7 * a, 0, 7); ctx.fill();
   }
   ctx.restore();

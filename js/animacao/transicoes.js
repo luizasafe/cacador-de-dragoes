@@ -10,7 +10,7 @@
 const MOV = { empurra: [230, 330], conteudo: [300, 420], dragao: [360, 480], deck: [220, 220], popup: [160, 260], janelaSaida: 260, janelaMax: 420, voo: 340,   // durações em ms: [ida, volta]
   deslize: 18, topo: 76, topoAba: 0, topoPop: 56, topoHerois: 112, borda: 80, esmaece: 26 };   // deslize/borda/esmaece em px lógicos; topo = faixa do título, que não se move
 const mqMov = matchMedia("(prefers-reduced-motion: reduce)");
-let reduzirMov = mqMov.matches, cursorMouse = null, movCena = null, movAnim = null, movBaseT = performance.now(), movLarg = 0;
+let reduzirMov = mqMov.matches, cursorMouse = null, movCena = null, movAnim = null, movBaseT = performance.now(), movLarg = "";
 const voos = [];                                    // cartas voando do acervo (ou de outro espaço) até o espaço do deck
 const aoMudarMov = e => { reduzirMov = e.matches; if (reduzirMov) { movAnim = null; voos.length = 0; } };
 if (mqMov.addEventListener) mqMov.addEventListener("change", aoMudarMov); else if (mqMov.addListener) mqMov.addListener(aoMudarMov);
@@ -90,10 +90,11 @@ function criarVoos(a, c, agora) {                   // compara o deck de antes e
     voos.push({ carta, slot: s, de, para: rectSlot(s), t0: agora, dur: MOV.voo });
   });
 }
+const yPx = y => y === 0 ? 0 : Math.round(y * escalaPx) + topoPx;   // altura lógica -> pixel do canvas; 0 = começo da tela, com a sobra de cenário incluída
 function movAntes() {                               // roda ANTES de desenhar: o canvas ainda tem o quadro anterior, então é a hora de tirar a foto
   const agora = performance.now(), c = cenaAtual(), a = movCena; movCena = c;
   if (!a || c.base !== a.base) { movBaseT = agora; voos.length = 0; }
-  const redimensionou = cv.width !== movLarg; movLarg = cv.width;   // redimensionar apaga o canvas: sem foto útil neste quadro
+  const redimensionou = cv.width + "x" + cv.height !== movLarg; movLarg = cv.width + "x" + cv.height;   // redimensionar apaga o canvas: sem foto útil neste quadro
   if (!a || reduzirMov || redimensionou) return;
   const lobby = c.base !== "jogo" && a.base !== "jogo";
   let tipo = null, dir = 0, ida = true, nome = null, clima = null, pv = null;
@@ -115,10 +116,10 @@ function movAntes() {                               // roda ANTES de desenhar: o
   fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.clearRect(0, 0, foto.width, foto.height); fctx.drawImage(cv, 0, 0);   // se já havia uma troca rodando, a foto inclui o pedaço dela: sem salto
   const k = cv.width / W;
   if (tipo === "empurra" && c.base !== a.base && performance.now() - bkFixos.t < 100) {   // troca de aba: tira da foto a engrenagem e a estrela (elas são desenhadas fixas depois)
-    ["gear", "star"].forEach(n => fctx.drawImage(bkFixos[n], Math.round(FIXOS[n].x * k), Math.round(FIXOS[n].y * k)));
+    ["gear", "star"].forEach(n => fctx.drawImage(bkFixos[n], Math.round(FIXOS[n].x * k), Math.round(FIXOS[n].y * k) + topoPx));
   }
   const topoAnim = tipo === "empurra" ? (c.base !== a.base ? MOV.topoAba : MOV.topoPop) : c.base === "herois" ? MOV.topoHerois : MOV.topo;   // aba inteira desliza (topoAba = 0); créditos/instalar deixam o título parado; em Heróis, os medalhões (botões) ficam fora da animação: mudam na hora; só o conteúdo abaixo deles desliza
-  if (tipo === "conteudo" && dir) prepararFaixas(Math.round(topoAnim * k), Math.round(578 * k), k, c.base === "herois" ? 22 : 0);   // laterais borradas
+  if (tipo === "conteudo" && dir) prepararFaixas(yPx(topoAnim), yPx(578), k, c.base === "herois" ? 22 : 0);   // laterais borradas
   const dur = tipo === "fantasma" ? MOV.janelaSaida : ((tipo === "conteudo" && clima) ? MOV.dragao : MOV[tipo])[ida ? 0 : 1];
   movAnim = { t0: agora, dur, tipo, dir, ida, nome, clima, pv, topo: topoAnim, topoVivo: c.base === "herois", baseDe: a.base, basePara: c.base };
 }
@@ -163,7 +164,7 @@ Object.keys(JANELA_DE).forEach(k => {               // envolve cada pop-up: nada
   };
 });
 function empurrar(m, u) {                           // a tela velha sai e a nova entra junto (carrossel); na troca de aba tudo acima da barra de baixo desliza (título e versão incluídos)
-  const k = cv.width / W, y0 = Math.round((m.topo !== undefined ? m.topo : MOV.topoAba) * k), y1 = Math.round(578 * k), bh = y1 - y0, Wp = cv.width, fh = foto.height, p = facil(u, m.ida), dir = m.dir;
+  const k = cv.width / W, y0 = yPx(m.topo !== undefined ? m.topo : MOV.topoAba), y1 = yPx(578), bh = y1 - y0, Wp = cv.width, fh = foto.height, p = facil(u, m.ida), dir = m.dir;
   if (novaC.width !== Wp || novaC.height !== bh) { novaC.width = Wp; novaC.height = bh; }
   xNova.setTransform(1, 0, 0, 1, 0, 0); xNova.drawImage(cv, 0, y0, Wp, bh, 0, 0, Wp, bh);   // pega o miolo novo ANTES de mexer no canvas
   const r = Math.round(Wp * p);
@@ -177,8 +178,8 @@ function empurrar(m, u) {                           // a tela velha sai e a nova
   ctx.restore();
 }
 function nuvensTroca(m, u) {                        // nuvens rápidas atravessam a tela no sentido da troca; a troca de dragão acontece escondida atrás delas
-  const cl = m.clima, k = cv.width / W, dir = m.dir >= 0 ? 1 : -1;
-  ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.beginPath(); ctx.rect(0, 0, W, 578); ctx.clip();
+  const cl = m.clima, dir = m.dir >= 0 ? 1 : -1;
+  ctx.save(); matrizBase(); ctx.beginPath(); ctx.rect(0, -foraTopo, W, 578 + foraTopo); ctx.clip();
   cl.nuv.forEach(n => {
     const p = Math.min(1, Math.max(0, (u - n.d) / n.dd)); if (p <= 0 || p >= 1) return;
     const w = cl.sw * n.z, h = cl.sh * n.z, de = dir > 0 ? W + w / 2 : -w / 2, para = dir > 0 ? -w / 2 : W + w / 2;
@@ -188,15 +189,15 @@ function nuvensTroca(m, u) {                        // nuvens rápidas atravessa
   ctx.restore();
 }
 function climaTroca(m, u) {                         // clima do dragão que chegou: brasas e clarão no Fogo; névoa e vaga-lumes no Jade
-  const cl = m.clima, k = cv.width / W, pico = Math.sin(Math.PI * Math.max(0, (u - 0.35) / 0.65)), tt = u * m.dur / 1000, e = facil(u, true), dir = m.dir >= 0 ? 1 : -1;
-  ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.beginPath(); ctx.rect(0, 0, W, 578); ctx.clip();
+  const cl = m.clima, pico = Math.sin(Math.PI * Math.max(0, (u - 0.35) / 0.65)), tt = u * m.dur / 1000, e = facil(u, true), dir = m.dir >= 0 ? 1 : -1;
+  ctx.save(); matrizBase(); ctx.beginPath(); ctx.rect(0, -foraTopo, W, 578 + foraTopo); ctx.clip();
   if (cl.id === "fogo") {
     ctx.globalCompositeOperation = "lighter";
     const g = ctx.createRadialGradient(CX, 330, 10, CX, 330, 290); g.addColorStop(0, `rgba(255,170,70,${0.5 * pico})`); g.addColorStop(0.5, `rgba(210,70,20,${0.26 * pico})`); g.addColorStop(1, "rgba(120,20,0,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 578);
+    ctx.fillStyle = g; pintarTudo();
     cl.ps.forEach(p => { ctx.fillStyle = `rgba(255,${130 + (p.f * 20 | 0)},50,${0.9 * pico})`; ctx.beginPath(); ctx.arc(p.x + Math.sin(p.f + tt * 7) * 10, p.y - p.v * tt, p.r, 0, 7); ctx.fill(); });
   } else if (cl.id === "branco") {                 // clarão de nebulosa e estrelas cadentes
-    const g = ctx.createRadialGradient(CX, 250, 10, CX, 250, 300); g.addColorStop(0, `rgba(255,232,185,${0.34 * pico})`); g.addColorStop(1, "rgba(150,110,230,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 578);
+    const g = ctx.createRadialGradient(CX, 250, 10, CX, 250, 300); g.addColorStop(0, `rgba(255,232,185,${0.34 * pico})`); g.addColorStop(1, "rgba(150,110,230,0)"); ctx.fillStyle = g; pintarTudo();
     ctx.globalCompositeOperation = "lighter";
     cl.ps.forEach(p => { ctx.fillStyle = `rgba(255,236,190,${0.85 * pico})`; ctx.beginPath(); ctx.arc(p.x + Math.sin(p.f + tt * 2) * 12 + dir * p.v * tt * 0.6, (p.y + p.v * tt * 3.2) % 578, p.r, 0, 7); ctx.fill(); });
   } else if (cl.id === "pedra") {                  // brilho azul e lascas de pedra caindo
@@ -205,7 +206,7 @@ function climaTroca(m, u) {                         // clima do dragão que cheg
   } else if (cl.id === "jade") {
     for (let b = 0; b < 3; b++) {                   // três bancos de névoa atravessam a tela no sentido da troca
       const cx = dir > 0 ? -120 + (W + 240) * e + b * 40 - 40 : W + 120 - (W + 240) * e - b * 40 + 40, cy = 230 + b * 110, g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 190);
-      g.addColorStop(0, `rgba(170,245,215,${0.3 * pico})`); g.addColorStop(1, "rgba(60,170,130,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 578);
+      g.addColorStop(0, `rgba(170,245,215,${0.3 * pico})`); g.addColorStop(1, "rgba(60,170,130,0)"); ctx.fillStyle = g; pintarTudo();
     }
     ctx.globalCompositeOperation = "lighter";
     cl.ps.forEach(p => { ctx.fillStyle = `rgba(190,255,225,${0.8 * pico})`; ctx.beginPath(); ctx.arc(p.x + Math.sin(p.f + tt * 3) * 14 + dir * p.v * tt, p.y + Math.cos(p.f + tt * 2) * 8, p.r, 0, 7); ctx.fill(); });
@@ -214,8 +215,7 @@ function climaTroca(m, u) {                         // clima do dragão que cheg
 }
 function desenharVoos(agora) {                      // cartas voando: sobem em arco, crescem um pouco no meio do caminho e pousam no espaço do deck
   if (!voos.length) return;
-  const k = cv.width / W;
-  ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.save(); matrizBase();
   for (let j = voos.length - 1; j >= 0; j--) {
     const v = voos[j], u = (agora - v.t0) / v.dur;
     if (u >= 1) { const id = "carta" + v.carta + "_78", m = molas[id] || (molas[id] = { s: 1, v: 0 }); m.v += 4; voos.splice(j, 1); continue; }   // pousou: a carta dá um pulinho
@@ -242,9 +242,9 @@ function movDepois() {                              // roda DEPOIS de desenhar: 
       else if (tipo !== "fantasma") {
         const sai = facil(u, m.ida), k = cv.width / W, fw = foto.width, fh = foto.height;
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1 - suaveMov(m.clima ? Math.min(1, Math.max(0, (u - 0.3) / 0.4)) : u);   // com nuvens: o dragão antigo some no meio da travessia
-        if (tipo === "deck") { const y = Math.round(138 * k), h = Math.round(170 * k); ctx.drawImage(foto, 0, y, fw, h, 0, y, fw, h); }   // só a grade do deck dissolve; a coleção que rola não "fantasma"
+        if (tipo === "deck") { const y = yPx(138), h = Math.round(170 * k); ctx.drawImage(foto, 0, y, fw, h, 0, y, fw, h); }   // só a grade do deck dissolve; a coleção que rola não "fantasma"
         else if (tipo === "conteudo" && m.dir) {    // título e barra de baixo ficam parados; só o miolo desliza, com as laterais desfocadas
-          const y0 = Math.round((m.topo || MOV.topo) * k), y1 = Math.round(578 * k), dx = Math.round(-m.dir * MOV.deslize * sai * k);
+          const y0 = yPx(m.topo || MOV.topo), y1 = yPx(578), dx = Math.round(-m.dir * MOV.deslize * sai * k);
           if (!m.topoVivo) ctx.drawImage(foto, 0, 0, fw, y0, 0, 0, fw, y0);   // título parado (em Heróis o topo fica ao vivo, com os medalhões já no estado novo)
           ctx.drawImage(camB, dx, y0); ctx.drawImage(camN, dx, y0);
           ctx.drawImage(foto, 0, y1, fw, fh - y1, 0, y1, fw, fh - y1);
@@ -255,7 +255,7 @@ function movDepois() {                              // roda DEPOIS de desenhar: 
     }
   }
   if (m && m.clima && lobbyInicioLivre()) {          // carrossel por cima do quadro antigo e das nuvens, para o deslizamento aparecer
-    const k = cv.width / W; ctx.save(); ctx.setTransform(k, 0, 0, k, 0, 0); desenharSeletorDragao(); ctx.restore();
+    ctx.save(); matrizBase(); desenharSeletorDragao(); ctx.restore();
   }
   desenharVoos(agora);
 }
