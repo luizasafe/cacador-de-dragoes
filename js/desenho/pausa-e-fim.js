@@ -20,6 +20,9 @@ function desenharPainel() {                       // menu de pausa e opções, n
       const x = b.x + b.w - 60, y = b.y + b.h / 2;
       ctx.lineCap = "round"; ctx.lineWidth = 22; ctx.strokeStyle = b.chave ? "#e8b23a" : "#4a4038"; ctx.beginPath(); ctx.moveTo(x + 11, y); ctx.lineTo(x + 33, y); ctx.stroke(); ctx.lineCap = "butt";
       ctx.fillStyle = "#14110f"; ctx.beginPath(); ctx.arc(x + (b.chave ? 33 : 11), y, 8, 0, 7); ctx.fill();   // bolinha: direita = ligado
+    } else if (b.nivel) {                         // volume: texto à esquerda e três barrinhas; as acesas mostram o nível
+      ctx.textAlign = "left"; ctx.font = "bold 13px system-ui, sans-serif"; ctx.fillStyle = "#f2e3c6"; ctx.fillText(b.texto, b.x + 12, meio);
+      for (let k = 1; k <= 3; k++) { const alt = 6 + 5 * k; caixaRedonda(b.x + 64 + 10 * k, b.y + b.h / 2 + 10 - alt, 6, alt, 2); ctx.fillStyle = k > b.nivel ? "#4a4038" : somLigado ? "#e8b23a" : "#8c7f6e"; ctx.fill(); }
     } else textoCentral(b.texto, b.x + b.w / 2, meio, "bold " + (b.texto.length > 18 ? 12 : 13) + "px system-ui, sans-serif", b.destaque || b.marcado ? "#fff0d2" : "#d6c8b1");
     ctx.restore();
   }

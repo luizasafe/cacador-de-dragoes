@@ -18,7 +18,7 @@ function atualizar(dt) {
     if (fase === 1 && (DRAGOES[dragaoSel].mergulho || compVisivel * S.frac < 20)) fase = 0;   // o Jade não faz o sprint comum: o Mergulho é o ataque dele                 // dragão curto demais na tela: sem sprint desta vez
     if (fase === 1) som("aviso");
     else if (fase === 2) {                                                       // o sprint avança no máximo uma fração do comprimento que aparece na tela
-      som("furia"); tremor = Math.max(tremor, 5);
+      vozDragao("ataque", "furia"); tremor = Math.max(tremor, 5);
       sprintRestante = Math.min(S.max, compVisivel * S.frac * (duplaFeita ? 0.6 : 1));
     }
     ciclo = fase === 1 ? S.prep : calma(); if (fase === 1) prepAtual = S.prep;
@@ -29,7 +29,7 @@ function atualizar(dt) {
     else {
       rug.t -= dt;
       if (rug.est === 1 && congelado > 0) { rug.est = 3; rug.t = R.vuln * 0.6; som("pincelada"); textos.push({ x: CX, y: 150, txt: "Rugido interrompido!", t: 1.2, grande: false, crit: false, cor: "#bfe3ff" }); }   // a Pincelada interrompe o anúncio
-      else if (rug.est === 1 && rug.t <= 0) { const hp = partes.find(p => p.viva && p.cab); rug.est = 2; rug.t = R.onda; rug.dist = 0; rug.lim = compVisivel * R.frac; rug.hx = hp ? hp.x : CX; rug.hy = hp ? hp.y : 0; rug.raio = 0; som("furia"); tremor = Math.max(tremor, 6); }
+      else if (rug.est === 1 && rug.t <= 0) { const hp = partes.find(p => p.viva && p.cab); rug.est = 2; rug.t = R.onda; rug.dist = 0; rug.lim = compVisivel * R.frac; rug.hx = hp ? hp.x : CX; rug.hy = hp ? hp.y : 0; rug.raio = 0; vozDragao("rugido", "furia"); tremor = Math.max(tremor, 6); }
       else if (rug.est === 2) {
         rug.raio = (1 - Math.max(0, rug.t) / R.onda) * 430;
         balas = balas.filter(b => b.lob || Math.abs(Math.hypot(b.x - rug.hx, b.y - rug.hy) - rug.raio) > 22);   // a frente da onda dissipa os tiros que toca
@@ -51,8 +51,8 @@ function atualizar(dt) {
         for (const q of partes) if (q.viva && q.x > 0 && q.x < W && q.y > 0 && q.y < H && q.i % 3 === 0) faisca(q.x, q.y, "#9fe8ef", 3, 120, 0.5, 2);
         textos.push({ x: CX, y: 150, txt: "Mergulho interrompido!", t: 1.2, grande: false, crit: false, cor: "#9fe8ef" });
       }
-      else if (mer.est === 1 && mer.t <= 0) { mer.est = 2; mer.t = M.sub; mer.dist = 0; mer.lim = compVisivel * M.frac; som("mergulho"); tremor = Math.max(tremor, 3); if (hp) { mer.hx = hp.x; mer.hy = hp.y; for (let k = 0; k < 14; k++) faisca(hp.x, hp.y, "#9fe8ef", 1, 150, 0.6, 2.4); } }
-      else if (mer.est === 2 && mer.t <= 0) { mer.est = 3; mer.t = M.ofega; som("emerge"); tremor = Math.max(tremor, 5); for (const q of partes) if (q.viva && q.x > 0 && q.x < W && q.y > 0 && q.y < H && q.i % 2 === 0) faisca(q.x, q.y, "#bff5ff", 3, 140, 0.6, 2.2); }   // emerge com um respingo
+      else if (mer.est === 1 && mer.t <= 0) { mer.est = 2; mer.t = M.sub; mer.dist = 0; mer.lim = compVisivel * M.frac; vozDragao("mergulho", "mergulho"); tremor = Math.max(tremor, 3); if (hp) { mer.hx = hp.x; mer.hy = hp.y; for (let k = 0; k < 14; k++) faisca(hp.x, hp.y, "#9fe8ef", 1, 150, 0.6, 2.4); } }
+      else if (mer.est === 2 && mer.t <= 0) { mer.est = 3; mer.t = M.ofega; vozDragao("emerge", "emerge"); tremor = Math.max(tremor, 5); for (const q of partes) if (q.viva && q.x > 0 && q.x < W && q.y > 0 && q.y < H && q.i % 2 === 0) faisca(q.x, q.y, "#bff5ff", 3, 140, 0.6, 2.2); }   // emerge com um respingo
       else if (mer.est === 3) { if (mer.t > 0 && Math.random() < dt * 14) { const q = partes.find(o => o.viva && o.rank === Math.floor(Math.random() * Math.min(restantes, 30))); if (q) faisca(q.x, q.y, "#bff5ff", 1, 30, 0.7, 1.8); } if (mer.t <= 0) { mer.est = 0; mer.prox = Math.max(M.minimo, (M.intervalo[0] + Math.random() * (M.intervalo[1] - M.intervalo[0])) * (D().id === "dificil" ? M.nanquim : 1) * (1 + S.inicio.extra * Math.max(0, 1 - tempo / SPRINT.inicio.duracao)) * apInt()); ciclo = Math.max(ciclo, 3); } }   // pingando água; ao acabar, recomeça a contar (no Nanquim com um intervalo um pouco menor)
     }
   }

@@ -2,6 +2,11 @@
 
 // ===== SOM (sintetizado no próprio aparelho, sem arquivos) =====
 let audio = null, ultimoSom = {}, audioDestravado = false;
+let saidaSom = null;                               // por onde passam TODOS os sons: é aqui que valem o volume e o botão de silenciar (Opções)
+const VOLUMES = [0.3, 0.6, 1];                     // baixo, médio, alto (1 = o som original do jogo)
+const nivelSaida = () => somLigado ? VOLUMES[volumeSom - 1] : 0;
+function saida() { if (!saidaSom) { saidaSom = audio.createGain(); saidaSom.gain.value = nivelSaida(); saidaSom.connect(audio.destination); } return saidaSom; }
+function aplicarVolume() { if (audio) saida().gain.setTargetAtTime(nivelSaida(), audio.currentTime, 0.015); }   // corta ou muda na hora até o que já está soando
 function iniciarAudio() {                          // o iPhone só libera o som depois de um toque na tela (touchend/click)
   try {
     if (!audio) {
@@ -11,6 +16,7 @@ function iniciarAudio() {                          // o iPhone só libera o som 
     const precisa = !audioDestravado || audio.state !== "running";
     if (audio.state !== "running") audio.resume();
     if (precisa) { const src = audio.createBufferSource(); src.buffer = audio.createBuffer(1, 1, 22050); src.connect(audio.destination); src.start(0); audioDestravado = true; }   // "destrava" o áudio (só na 1ª vez ou quando o iOS o interrompe; antes rodava em todo toque)
+    prepararVozes();                               // js/audio/voz-dos-dragoes.js
   } catch (e) {}
 }
 function tom(f1, f2, dur, tipo, vol, atraso) {     // um bip que desliza da frequência f1 até f2
@@ -19,7 +25,7 @@ function tom(f1, f2, dur, tipo, vol, atraso) {     // um bip que desliza da freq
   const t0 = audio.currentTime + (atraso || 0), o = audio.createOscillator(), g = audio.createGain();
   o.type = tipo; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
   g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-  o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  o.connect(g); g.connect(saida()); o.start(t0); o.stop(t0 + dur + 0.02);
 }
 function som(nome) {
   const agora = performance.now(), espera = { acerto: 70, morte: 60, critico: 70, explosao: 90 }[nome] || 0;   // sons muito frequentes têm intervalo mínimo

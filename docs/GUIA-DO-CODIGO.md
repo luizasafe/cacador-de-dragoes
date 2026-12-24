@@ -92,7 +92,8 @@ Ao criar um arquivo novo, inclua em dois lugares: `index.html` (tag `<script>`, 
 
 ### `js/audio/` — som
 
-- `som.js`: sons sintetizados no aparelho
+- `som.js`: sons sintetizados no aparelho, volume e silenciar (todo som sai por `saida()`)
+- `voz-dos-dragoes.js`: a voz de cada dragão, no lobby e nos poderes da batalha
 
 ### `js/animacao/` — transições
 
@@ -193,6 +194,6 @@ RECEITAS:
     Se ela tiver um comportamento novo, ligue uma "bandeira" nova no objeto da arma e trate em atirar (seção 6) e na seção 6B (efeitoAcerto, tickEfeitos).
     O campo "estilo" escolhe o desenho do tiro: procure o estilo de uma arma parecida (ex.: "pedra") para ver todos os lugares onde ele aparece.
   Novo herói: um bloco em HEROIS (o comentário em cima da lista explica cada campo) + a função que o desenha + as armas iniciais (t: -1) no FIM de ARMAS.
-  Novo dragão: uma entrada em DRAGOES (o id nunca muda depois), o cenário em criarFundoBatalha(id) e o desenho no lobby. O Celestial ("branco") foi acrescentado com DRAGOES.push: use de modelo.
+  Novo dragão: uma entrada em DRAGOES (o id nunca muda depois), o cenário em criarFundoBatalha(id) e o desenho no lobby. O Celestial ("branco") foi acrescentado com DRAGOES.push: use de modelo. A voz dele entra em VOZES (js/audio/voz-dos-dragoes.js); sem ela, valem os sons comuns.
   Nova conquista: um item em CONQUISTAS (g = um dos GRUPOS_CONQ, p() = progresso atual, m = meta).
 ```

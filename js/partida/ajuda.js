@@ -11,7 +11,7 @@ const AJUDA = [
     "O herói atira sozinho. Você só escolhe a direção da mira.",
     "Modo Seguir o dedo: ele mira para onde o seu dedo está.",
     "Modo Joystick: encoste em qualquer lugar da tela e arraste.",
-    "A engrenagem, no canto superior esquerdo, pausa o jogo. Em Opções você troca o modo de mira, o som e o contador de FPS."] },
+    "A engrenagem, no canto superior esquerdo, pausa o jogo. Em Opções você troca o modo de mira, o som, o volume e o contador de FPS."] },
   { titulo: "Armas", itens: [
     `As armas que você encontra durante a partida atiram ao mesmo tempo (no máximo ${MAX_ARMAS}). Você nunca pega a mesma arma duas vezes.`,
     "A barra de baixo mostra as suas armas. Toque numa para torná-la a principal: ela ganha +20% em tudo.",

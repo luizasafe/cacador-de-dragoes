@@ -2,6 +2,8 @@
 let mirando = false, painel = false, modo = "dedo", somLigado = true, velIdx = 0, base = { x: 0, y: 0 }, dedo = { x: 0, y: 0 };
 try { if (localStorage.getItem("modoMira") === "joystick") modo = "joystick"; } catch (e) {}
 try { if (localStorage.getItem("som") === "0") somLigado = false; } catch (e) {}
+let volumeSom = 3;                                  // 1 = baixo, 2 = médio, 3 = alto (veja VOLUMES em js/audio/som.js)
+try { const v = parseInt(localStorage.getItem("volume")); if (v >= 1 && v <= 3) volumeSom = v; } catch (e) {}
 let mostrarFps = false;                             // o contador de FPS vem desligado; liga em Opções
 try { mostrarFps = localStorage.getItem("fps") === "1"; } catch (e) {}
 const guardar = (chave, valor) => { try { localStorage.setItem(chave, valor); } catch (e) {} };
@@ -43,7 +45,8 @@ function botoesPainel() {
   ];
   const mira = (id, x, texto) => ({ id, x, y: 400, w: 112, h: 42, texto, marcado: modo === id, acao: () => { modo = id; guardar("modoMira", modo); } });
   return [
-    linha("som", 212, "Som", () => { somLigado = !somLigado; guardar("som", somLigado ? "1" : "0"); if (somLigado) { iniciarAudio(); som("bau"); } }, { chave: somLigado }),
+    linha("som", 212, "Som", () => { somLigado = !somLigado; guardar("som", somLigado ? "1" : "0"); aplicarVolume(); if (somLigado) { iniciarAudio(); som("bau"); } }, { w: 112, chave: somLigado }),
+    linha("volume", 212, "Volume", () => { volumeSom = volumeSom % 3 + 1; guardar("volume", String(volumeSom)); aplicarVolume(); som("bau"); }, { x: 184, w: 112, nivel: volumeSom }),   // cada toque passa para o próximo nível
     linha("fps", 266, "Contador de FPS", () => { mostrarFps = !mostrarFps; guardar("fps", mostrarFps ? "1" : "0"); }, { chave: mostrarFps }),
     linha("estats", 320, "ESTATÍSTICAS ›", () => abrirPainel("estats")),
     mira("dedo", 64, "Seguir o dedo"), mira("joystick", 184, "Joystick"),

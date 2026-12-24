@@ -22,7 +22,7 @@ const ARQUIVOS = [
   "js/lobby/navegacao.js", "js/lobby/dragao-movimento.js", "js/lobby/dragao-desenho.js", "js/lobby/clima.js", "js/lobby/dragao-pedra.js",
   "js/lobby/janela-novidades.js", "js/lobby/janela-dificuldade.js", "js/lobby/botao-batalhar.js", "js/lobby/carrossel-de-dragoes.js",
   "js/lobby/tela-inicial.js", "js/lobby/tela-herois.js", "js/lobby/cartas.js", "js/desenho/pausa-e-fim.js",
-  "js/lobby/tela-perfil.js", "js/lobby/tela-arsenal.js", "js/audio/som.js", "js/desenho/cabeca-do-dragao.js",
+  "js/lobby/tela-perfil.js", "js/lobby/tela-arsenal.js", "js/audio/som.js", "js/audio/voz-dos-dragoes.js", "js/desenho/cabeca-do-dragao.js",
   "js/perfil/conquistas.js", "js/lobby/tela-conquistas.js", "js/perfil/progresso-e-recordes.js", "js/partida/ajuda.js",
   "js/perfil/exportar-importar.js", "js/desenho/projeteis.js", "js/animacao/transicoes.js", "js/partida/painel-de-dano.js",
   "js/nucleo/loop.js", "js/pwa.js"
